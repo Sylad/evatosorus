@@ -331,6 +331,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-11-22, sha: c237c1c36bc6c72d5f1fb0b7572d42320293b536 }
     created: 2026-10-02
     started: 2026-11-22
     ux: { date: 2026-11-22, verdict: "conforme — revue UX courte (tmp/ux-evato-L29.md) ; mineur : tiroir à 390×844, « À propos » sous le bord sans indice de défilement" }
@@ -588,6 +589,7 @@ lots:
     title: "Test d'ancres du Plan de travail dépendant du plan : il prend le premier [id^=lot-] et exige qu'il arrive en haut (0–32 px à 1440), faux quand ce lot ne peut pas défiler jusqu'en haut — rouge depuis L29 done (3b10992, #lot-L29 à 80 px) ; bloque la livraison de L29"
     status: done
     estimate: 1
+    delivered: { date: 2026-11-22, sha: c237c1c36bc6c72d5f1fb0b7572d42320293b536 }
     created: 2026-11-22
     started: 2026-11-22
     review: { date: 2026-11-22, verdict: "conforme (relu par le lead : ancre choisie parmi celles qui peuvent défiler en haut, repli sur un titre de section de même marge, échec explicite sinon ; vérification inchangée ; rouge quand on fausse la marge)", commit: 0d46f05811dfbaaad26c52b88cc61e936a2b90d1 }
