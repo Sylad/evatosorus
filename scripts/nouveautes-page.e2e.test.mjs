@@ -350,7 +350,21 @@ test('ancres : arrivée juste sous le bouton du menu au téléphone, inchangée 
     const top = await page.locator(`[id="${target}"]`).evaluate((a) => a.getBoundingClientRect().top);
     assert.ok(top >= lo && top <= hi, `/nouveautes/ ${width}px : entrée à ${top}px du haut (attendu ${lo}–${hi})`);
     await page.goto(`${env.base}/plan-de-travail/`, { waitUntil: 'load' });
-    const id = await page.evaluate(() => document.querySelector('[id^="lot-"]').id);
+    // Ancre choisie pour POUVOIR défiler jusqu'en haut, quel que soit l'état du plan : un
+    // lot placé dans le dernier écran de la page (sections « En cours » et « Prévu » vides,
+    // L53) s'arrête plus bas, page en butée. Premier lot atteignable, sinon premier titre
+    // de section atteignable (même règle de défilement : scroll-padding de la page).
+    const id = await page.evaluate(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const reachable = (sel) => [...document.querySelectorAll(sel)]
+        .find((el) => el.getBoundingClientRect().top + scrollY <= max)?.id;
+      const found = reachable('[id^="lot-"]') ?? reachable('.plan [id]');
+      // Le repli ne vaut que si l'ancre retenue suit la même marge de défilement qu'un lot.
+      const lot = document.querySelector('[id^="lot-"]');
+      return found && lot && getComputedStyle(document.getElementById(found)).scrollMarginTop !== getComputedStyle(lot).scrollMarginTop
+        ? `${found} (scroll-margin différent des lots)` : found;
+    });
+    assert.ok(id && !id.includes(' '), `/plan-de-travail/ ${width}px : aucune ancre ne peut défiler jusqu'en haut (${id})`);
     await page.goto(`${env.base}/plan-de-travail/#${id}`, { waitUntil: 'load' });
     await page.waitForTimeout(200);
     const ptop = await page.locator(`[id="${id}"]`).evaluate((a) => a.getBoundingClientRect().top);
