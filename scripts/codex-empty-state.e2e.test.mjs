@@ -44,7 +44,7 @@ test('codex vide : message en français, compteur sans « 0 – 0 », bouton pou
   assert.equal(await page.inputValue('.filter-search'), '');
   // Le bouton disparaît avec l'état vide : le focus revient au champ de recherche.
   assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('filter-search')), 'focus perdu après réinitialisation');
-  assert.match((await page.textContent('.filter-count')).replace(/\s+/g, ' '), /^1 – 60 sur 1 511$/);
+  assert.match((await page.textContent('.filter-count')).replace(/\s+/g, ' '), /^1 – 60 sur 1 513$/);
   // Trias + carnivore + groupe « autre » : aucune espèce (mesuré le 2026-10-02).
   await page.check('input[name="period"] >> nth=1');
   await page.check('input[name="diet"] >> nth=1');

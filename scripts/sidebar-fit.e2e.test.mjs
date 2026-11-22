@@ -10,7 +10,7 @@ const nav = (page) => page.evaluate(() => {
   return { n: links.length, bottom: Math.max(...links.map((a) => a.getBoundingClientRect().bottom)), minH: Math.min(...links.map((a) => a.getBoundingClientRect().height)), vh: innerHeight };
 });
 
-test('1366×768 et 1280×720 : les 11 liens de la barre latérale tiennent dans l’écran, cibles ≥ 24 px', { timeout: 60_000 }, async (t) => {
+test('1366×768 et 1280×720 : les 12 liens de la barre latérale tiennent dans l’écran, cibles ≥ 24 px', { timeout: 60_000 }, async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
   for (const [w, h] of [[1366, 768], [1280, 720]]) {
@@ -19,7 +19,7 @@ test('1366×768 et 1280×720 : les 11 liens de la barre latérale tiennent dans 
     for (const path of ['/codex/', '/plan-de-travail/']) {
       await page.goto(env.base + path, { waitUntil: 'load' });
       const m = await nav(page);
-      assert.equal(m.n, 11);
+      assert.equal(m.n, 12); // L29 : + Découvertes
       assert.ok(m.bottom <= m.vh, `${w}×${h} ${path} : dernier lien jusqu’à ${m.bottom}px`);
       assert.ok(m.minH >= 24, `${w}×${h} : cible de ${m.minH}px`);
     }

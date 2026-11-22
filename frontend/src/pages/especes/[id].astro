@@ -5,6 +5,8 @@ import { SPECIES, getSpeciesById, getSpeciesVideos, TAXON_GROUP_LABELS, DIET_LAB
 import { PERIODS_BY_ID } from '../../data/periods';
 import { formatDecimal, formatMass, formatMassLong } from '../../lib/format-count.mjs';
 import { fitStyle, LS, softHyphenate, SPECIES_TITLE_MAX_EM } from '../../lib/title-fit.mjs';
+import { formatDay } from '../../lib/format-date.mjs';
+import { revisionOf, decouvertesOf } from '../../data/veille.mjs';
 
 export function getStaticPaths() {
   return SPECIES.map((s) => ({ params: { id: s.id } }));
@@ -19,6 +21,9 @@ const otherSameGroup = SPECIES
   .filter((x) => x.taxonGroup === s.taxonGroup && x.id !== s.id)
   .slice(0, 6);
 const videos = getSpeciesVideos(s.id);
+// L29 — veille : actualités de la recherche qui citent l'espèce, et révision datée de la fiche.
+const revision = revisionOf(s.id);
+const actualites = decouvertesOf(s.id);
 const activeMa = s.earlyMa && s.lateMa ? Math.abs(s.earlyMa - s.lateMa) : undefined;
 // L22 : largeur du plus long mot du titre (em) — la taille du titre s'y ajuste.
 const titleFit = fitStyle(s.commonName ?? s.name, LS.heading);
@@ -259,13 +264,17 @@ const speciesInsights = [
             alt={s.commonName ?? s.name}
           />
         ) : (
-          <div class="image-fallback"><span>𓆗</span></div>
+          // L29 : le glyphe 𓆗 n'existe dans aucune police du site (cadre vide) et la légende
+          // « Référence muséale » annonçait une image absente. On le dit en toutes lettres.
+          <div class="image-fallback"><p>Pas encore d’illustration libre de droits pour cette espèce.</p></div>
         )}
-        <p class="image-caption">
-          {s.lifeRestorationUrl ? 'Reconstitution paleo-art' : 'Référence muséale'}
-          {s.lifeRestorationCredit && <span class="image-credit"> · © {s.lifeRestorationCredit}</span>}
-          {!s.lifeRestorationUrl && s.imageCredit && <span class="image-credit"> · © {s.imageCredit}</span>}
-        </p>
+        {(s.lifeRestorationUrl || s.imageUrl) && (
+          <p class="image-caption">
+            {s.lifeRestorationUrl ? 'Reconstitution paleo-art' : 'Référence muséale'}
+            {s.lifeRestorationCredit && <span class="image-credit"> · © {s.lifeRestorationCredit}</span>}
+            {!s.lifeRestorationUrl && s.imageCredit && <span class="image-credit"> · © {s.imageCredit}</span>}
+          </p>
+        )}
         {/* Image secondaire : squelette/fossile, affiché sous l'image principale si on a aussi un paleo-art. */}
         {s.lifeRestorationUrl && s.imageUrl && (
           <div class="detail-secondary">
@@ -332,6 +341,37 @@ const speciesInsights = [
             </article>
           ))}
         </div>
+      </section>
+    )}
+
+    {actualites.length > 0 && (
+      <section class="veille-news" aria-labelledby="veille-news-title">
+        <p class="section-kicker">actualité de la recherche</p>
+        <h2 id="veille-news-title">Ce que les découvertes récentes en disent.</h2>
+        <ul>
+          {actualites.map((d) => (
+            <li>
+              <a href={`/decouvertes/#${d.id}`}>{d.title}</a>
+              <span class="veille-date"> · {formatDay(d.date)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {revision && (
+      <section class="veille-revision" aria-labelledby="veille-revision-title">
+        <h2 id="veille-revision-title">Fiche revue le {formatDay(revision.date)}</h2>
+        <p>{revision.note}</p>
+        <p class="veille-sources-title">Sources</p>
+        <ul class="veille-sources">
+          {revision.sources.map((src) => (
+            <li>
+              <span class="veille-date veille-date--block">{formatDay(src.date)}</span>
+              <a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 
@@ -513,8 +553,16 @@ const speciesInsights = [
       aspect-ratio: 16 / 10;
       display: grid;
       place-items: center;
-      font-size: 5rem;
-      color: rgba(212, 165, 94, 0.35);
+      padding: 1.5rem;
+      text-align: center;
+      background: rgba(20, 14, 8, 0.92);
+    }
+    .image-fallback p {
+      margin: 0;
+      max-width: 26ch;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--color-evato-bone-muted);
     }
     .image-caption {
       padding: 0.5rem 0.9rem;
@@ -672,6 +720,57 @@ const speciesInsights = [
       color: var(--color-evato-bone-muted);
       font-size: 0.94rem;
       line-height: 1.5;
+    }
+    /* L29 — veille : actualités et révision datée, sur fond quasi opaque (contraste tenu). */
+    .veille-news,
+    .veille-revision {
+      margin-bottom: 1.8rem;
+      padding: 1.2rem;
+      border: 1px solid rgba(212, 165, 94, 0.25);
+      border-left: 3px solid var(--color-evato-amber);
+      border-radius: 6px;
+      background: rgba(20, 14, 8, 0.92);
+      color: var(--color-evato-bone);
+      line-height: 1.6;
+    }
+    .veille-news h2,
+    .veille-revision h2 {
+      margin: 0 0 0.75rem;
+      color: #fff5e2;
+      font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+      line-height: 1.2;
+    }
+    .veille-revision > p { margin: 0 0 0.75rem; }
+    .veille-news ul,
+    .veille-sources {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .veille-news li,
+    .veille-sources li {
+      padding: 0.35rem 0;
+      overflow-wrap: anywhere;
+    }
+    .veille-news a,
+    .veille-sources a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px; /* cible tactile, WCAG 2.5.5, comme les autres liens de la fiche */
+      padding: 0.3rem 0;
+      color: var(--color-evato-amber-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .veille-date { color: var(--color-evato-bone-muted); white-space: nowrap; }
+    .veille-date--block { display: block; font-size: 0.9rem; }
+    .veille-sources-title {
+      margin: 0 !important;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-evato-amber);
     }
     .external {
       color: var(--color-evato-bone-muted);

@@ -65,6 +65,6 @@ test('R4 — le bouton du menu et les liens du tiroir font au moins 44 px à 390
     liens: [...document.querySelectorAll('#evato-sidebar .codex-nav-link')].map((a) => [a.textContent.trim(), a.getBoundingClientRect().height]),
   }));
   assert.ok(h.burger >= 44, `bouton du menu à ${h.burger} px`);
-  assert.equal(h.liens.length, 11);
+  assert.equal(h.liens.length, 12); // L29 : + Découvertes
   for (const [l, x] of h.liens) assert.ok(x >= 44, `« ${l} » à ${x} px de haut`);
 });

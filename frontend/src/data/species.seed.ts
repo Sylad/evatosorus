@@ -467,6 +467,35 @@ export const SPECIES_SEED: Species[] = [
     lifeRestorationCredit: 'Paleo-art généré avec openart.ai, prompts et intégration Sylvain + Codex',
     iconic: true,
   },
+  // L29 — veille : espèces décrites en 2026, sources dans data/veille.mjs (DECOUVERTES,
+  // REVISIONS). Sans image : aucune image libre validée par Sylvain pour l'instant
+  // (candidates dans docs/veille/images-a-valider.md). Pas de taille ni de dates
+  // inventées : seuls les chiffres publiés sont repris.
+  {
+    id: 'spinosaurus-mirabilis',
+    name: 'Spinosaurus mirabilis',
+    commonName: 'Spinosaure à crête en cimeterre',
+    taxonGroup: 'theropod',
+    diet: 'piscivore',
+    periodId: 'cretace',
+    epochs: ['cret-sup'],
+    locations: [{ country: 'Niger', lat: 16.4, lng: 9.3 }],
+    blurb: "Décrit en 2026 au Niger, dans des roches d'environ 95 millions d'années, loin des côtes de l'époque. Sa crête en lame de cimeterre est la plus haute connue chez un théropode. Ses découvreurs y voient un géant échassier qui pêchait en eau peu profonde ; le spécimen connu mesurait environ 8 m.",
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Spinosaurus',
+  },
+  {
+    id: 'nagatitan-chaiyaphumensis',
+    name: 'Nagatitan chaiyaphumensis',
+    commonName: 'Nagatitan',
+    taxonGroup: 'sauropod',
+    diet: 'herbivore',
+    periodId: 'cretace',
+    epochs: ['cret-inf'],
+    earlyMa: 120, lateMa: 100,
+    lengthM: 27, weightKg: 27000,
+    locations: [{ country: 'Thaïlande', lat: 15.8, lng: 102.0 }],
+    blurb: "Le plus grand dinosaure connu d'Asie du Sud-Est, décrit en 2026 dans la formation de Khok Kruat, au nord-est de la Thaïlande. Environ 27 m de long et 27 tonnes : le poids de neuf éléphants d'Asie.",
+  },
 ];
 
 export const SPECIES_INDEX_FALLBACK = {

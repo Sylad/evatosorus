@@ -1,0 +1,227 @@
+---
+/*
+  L29 — Découvertes récentes : la veille du site (nouvelles espèces, études, films et
+  documentaires), chaque fait avec ses sources en ligne citées et datées, les fiches
+  revues, la date de la dernière revue et celle de la suivante.
+  Source unique : data/veille.mjs (tests : scripts/veille.test.mjs).
+*/
+import CodexLayout from '../layouts/CodexLayout.astro';
+import { formatDay } from '../lib/format-date.mjs';
+import { DECOUVERTES, REVISIONS, REVUE, KIND_LABELS, prochaineRevue, moisAnnee } from '../data/veille.mjs';
+import { getSpeciesById } from '../data/species';
+import { FILMS } from '../data/films';
+
+const derniere = formatDay(REVUE.derniere);
+const prochaine = moisAnnee(prochaineRevue());
+const nameOf = (id: string) => {
+  const s = getSpeciesById(id);
+  return s ? (s.commonName ?? s.name) : id;
+};
+const filmTitle = (id: string) => FILMS.find((f) => f.id === id)?.title ?? id;
+const revisions = REVISIONS
+  .map((r) => ({ ...r, species: getSpeciesById(r.id) }))
+  .filter((r) => r.species);
+---
+<CodexLayout
+  title="Découvertes récentes — Evatosorus"
+  description="La veille d’Evatosorus : nouvelles espèces, études, films et documentaires, avec leurs sources datées, et les fiches revues."
+  active="decouvertes"
+>
+  <div class="veille">
+    <header>
+      <p class="codex-eyebrow">veille paléontologique</p>
+      <h1>Découvertes récentes</h1>
+      <p class="lede">
+        Ce que la recherche, le cinéma et les documentaires ont apporté récemment, vérifié
+        sur des sources en ligne citées et datées. Les fiches concernées sont corrigées ou complétées.
+      </p>
+    </header>
+
+    <p class="veille-summary" id="revue">
+      <span>Contenu revu le <strong>{derniere}</strong>.</span>
+      <span>Revue {REVUE.rythme} : prochaine en <strong>{prochaine}</strong>.</span>
+    </p>
+
+    <section class="veille-section" aria-labelledby="veille-decouvertes">
+      <h2 id="veille-decouvertes">Découvertes et actualités <span class="veille-count">({DECOUVERTES.length})</span></h2>
+      <ol class="veille-list">
+        {DECOUVERTES.map((d) => (
+          <li class="veille-item" id={d.id} data-kind={d.kind}>
+            <p class="veille-meta">
+              <span class="veille-kind">{KIND_LABELS[d.kind]}</span>
+              <span>{formatDay(d.date)}</span>
+            </p>
+            <h3>{d.title}</h3>
+            <p class="veille-text">{d.text}</p>
+            {((d.speciesIds?.length ?? 0) > 0 || (d.filmIds?.length ?? 0) > 0) && (
+              <p class="veille-links">
+                <span class="veille-label">Voir aussi :</span>
+                {d.speciesIds?.map((id) => <a href={`/especes/${id}/`}>{nameOf(id)}</a>)}
+                {d.filmIds?.map((id) => <a href={`/films/${id}/`}>{filmTitle(id)}</a>)}
+              </p>
+            )}
+            <p class="veille-label">Sources</p>
+            <ul class="veille-sources">
+              {d.sources.map((src) => (
+                <li>
+                  <span class="veille-date">{formatDay(src.date)}</span>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="veille-section" aria-labelledby="veille-fiches">
+      <h2 id="veille-fiches">Fiches revues <span class="veille-count">({revisions.length})</span></h2>
+      <p class="veille-intro">Chaque fiche revue indique sur sa page ce qui a changé, pourquoi, et ses sources.</p>
+      <ul class="veille-list">
+        {revisions.map((r) => (
+          <li class="veille-item">
+            <p class="veille-meta"><span>Revue le {formatDay(r.date)}</span></p>
+            <h3><a href={`/especes/${r.id}/`}>{r.species!.commonName ?? r.species!.name}</a></h3>
+            <p class="veille-text">{r.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="veille-section" aria-labelledby="veille-methode">
+      <h2 id="veille-methode">Comment cette veille est tenue</h2>
+      <ul class="veille-rules">
+        <li>Une revue tous les {REVUE.rythmeMois} mois : nouvelles espèces, publications, films et documentaires.</li>
+        <li>Chaque fait renvoie à sa source en ligne, datée ; une encyclopédie qui change est datée du jour de sa consultation.</li>
+        <li>Les images ne sont ajoutées que si elles sont libres de droits ou créées pour le site, après validation : pas d’image de créature générée pour illustrer une découverte.</li>
+      </ul>
+    </section>
+  </div>
+
+  <style>
+    .veille { max-width: 72ch; }
+    .codex-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      color: var(--color-evato-amber);
+      text-transform: uppercase;
+      margin: 0 0 0.4rem;
+      text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+    .veille h1 {
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      margin: 0 0 0.8rem;
+      overflow-wrap: anywhere;
+    }
+    .lede {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--color-evato-bone);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      margin: 0 0 1.5rem;
+    }
+    /* Fonds quasi opaques, comme le Plan de travail : contraste tenu sur toute l'image de fond. */
+    .veille-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin: 0 0 1.75rem;
+      padding: 0.6rem 1rem;
+      background: rgba(20, 14, 8, 0.92);
+      border-left: 3px solid var(--color-evato-amber);
+      border-radius: 4px;
+      color: var(--color-evato-bone);
+    }
+    .veille-summary strong { color: var(--color-evato-amber-bright); font-weight: 600; }
+    .veille-section {
+      margin: 0 0 1.75rem;
+      padding: 1.5rem clamp(1rem, 4vw, 1.8rem) 1.25rem;
+      background: rgba(20, 14, 8, 0.92);
+      border: 1px solid rgba(212, 165, 94, 0.25);
+      border-left: 3px solid var(--color-evato-amber);
+      border-radius: 6px;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6);
+    }
+    .veille-section h2 {
+      font-size: clamp(1.2rem, 4.2vw, 1.45rem);
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      color: var(--color-evato-amber-bright);
+      margin: 0 0 0.4rem;
+    }
+    .veille-count { color: var(--color-evato-bone-muted); font-size: 0.85em; }
+    .veille-intro { margin: 0 0 0.5rem; color: var(--color-evato-bone-muted); line-height: 1.6; }
+    .veille-list { list-style: none; margin: 0; padding: 0; }
+    .veille-item {
+      padding: 1rem 0;
+      border-top: 1px solid rgba(212, 165, 94, 0.18);
+      scroll-margin-top: 6rem;
+    }
+    .veille-item:first-child { border-top: 0; }
+    .veille-item h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: #fff5e2;
+      overflow-wrap: anywhere;
+    }
+    .veille-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.9rem;
+      margin: 0 0 0.3rem;
+      font-size: 0.85rem;
+      color: var(--color-evato-bone-muted);
+    }
+    .veille-kind,
+    .veille-label {
+      font-family: var(--font-display);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--color-evato-amber);
+    }
+    .veille-label { margin: 0.6rem 0 0; }
+    .veille-text {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--color-evato-bone);
+    }
+    .veille-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.9rem;
+      margin: 0.5rem 0 0;
+    }
+    .veille-links .veille-label { margin: 0; }
+    .veille-sources { list-style: none; margin: 0; padding: 0; color: var(--color-evato-bone); }
+    .veille-sources li { padding: 0.1rem 0; overflow-wrap: anywhere; line-height: 1.5; }
+    .veille-sources li + li { margin-top: 0.3rem; }
+    .veille-date { display: block; color: var(--color-evato-bone-muted); font-size: 0.9rem; white-space: nowrap; }
+    /* Cibles de 44 px (WCAG 2.5.5), comme les autres pages du codex. */
+    .veille a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0;
+      color: var(--color-evato-amber-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .veille-item h3 a { color: inherit; }
+    .veille a:focus-visible {
+      outline: 2px solid var(--color-evato-amber-bright);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    .veille-rules {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+      line-height: 1.65;
+      color: var(--color-evato-bone);
+    }
+    .veille-rules li + li { margin-top: 0.4rem; }
+  </style>
+</CodexLayout>

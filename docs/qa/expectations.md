@@ -27,3 +27,8 @@ les fiches d'espèces, la carte, `/films/`, `/about/` et `/plan-de-travail/` (le
 - shows: la pagination (`.pagination`) avec ses 4 boutons (`.page-btn` : première, précédente, suivante, dernière page) d'au moins 44×44 px, et l'indicateur de page (`.page-indicator`, « Page 1 sur N ») ; à 430 px et moins, l'indicateur seul sur sa ligne puis les 4 boutons groupés sur une autre
 - never: `<img>` sans `src` (donc `naturalWidth` 0) dans la page, à 1440, 390 et 320 px — la visionneuse n'insère son `<img>` qu'à l'ouverture
 - never: pagination qui sort de la fenêtre ou fait défiler la page horizontalement (rejoué par `scripts/codex-pagination.e2e.test.mjs`)
+
+## /decouvertes/
+- shows: la date de la dernière revue (« Contenu revu le … ») et le mois de la prochaine (`#revue`), les découvertes (`.veille-item[data-kind]`, chacune avec sa date, son texte et au moins une source datée qui pointe en `https://`), puis les fiches revues avec un lien vers chacune (rejoué sur le site construit par `scripts/veille.test.mjs`)
+- shows: la même date « Contenu revu le … » en bas de la barre latérale de chaque page du codex ; une fiche revue (`/especes/tyrannosaurus-rex/`) affiche « Fiche revue le … », la raison et ses sources
+- never: une découverte sans source, une source sans date, une image de créature ajoutée par la veille

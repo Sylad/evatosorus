@@ -2,11 +2,13 @@
 import BaseLayout from './BaseLayout.astro';
 import EvatoSkull from '../components/EvatoSkull.astro';
 import NewsBadge from '../components/NewsBadge.astro';
+import { REVUE } from '../data/veille.mjs';
+import { formatDay } from '../lib/format-date.mjs';
 
 interface Props {
   title?: string;
   description?: string;
-  active?: 'vitrines' | 'codex' | 'comprendre' | 'periodes' | 'carte' | 'films' | 'videos' | 'nouveautes' | 'plan' | 'about' | 'home' | 'none';
+  active?: 'vitrines' | 'codex' | 'comprendre' | 'periodes' | 'carte' | 'films' | 'videos' | 'decouvertes' | 'nouveautes' | 'plan' | 'about' | 'home' | 'none';
 }
 
 const { title, description, active = 'home' } = Astro.props;
@@ -20,6 +22,7 @@ const NAV: { id: NonNullable<Props['active']>; label: string; href: string }[] =
   { id: 'carte',    label: 'Carte paléo-monde', href: '/carte/' },
   { id: 'films',    label: 'Films',           href: '/films/' },
   { id: 'videos',   label: 'Vidéos',          href: '/videos/' },
+  { id: 'decouvertes', label: 'Découvertes',   href: '/decouvertes/' },
   { id: 'nouveautes', label: 'Nouveautés',    href: '/nouveautes/' },
   { id: 'plan',     label: 'Plan de travail', href: '/plan-de-travail/' },
   { id: 'about',    label: 'À propos',        href: '/about/' },
@@ -85,6 +88,9 @@ const NAV: { id: NonNullable<Props['active']>; label: string; href: string }[] =
         <p class="text-xs text-evato-bone-ghost italic">
           252 → 66 Ma<br/>
           Plus de 1 500 espèces, 3 ères, 1 supercontinent.
+        </p>
+        <p class="codex-aside-revue">
+          <a href="/decouvertes/#revue">Contenu revu le {formatDay(REVUE.derniere)}</a>
         </p>
       </div>
     </aside>
@@ -359,6 +365,17 @@ const NAV: { id: NonNullable<Props['active']>; label: string; href: string }[] =
       .codex-nav { gap: 0.15rem; }
       .codex-nav-link { padding-block: 0.3rem; }
     }
+    /* L29 — date de la dernière revue du contenu, sur toutes les pages du codex. */
+    .codex-aside-revue { margin: 0.4rem 0 0; font-size: 0.8rem; }
+    .codex-aside-revue a {
+      display: inline-block;
+      padding: 0.25rem 0;
+      color: var(--color-evato-bone-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 165, 94, 0.45);
+      text-underline-offset: 3px;
+    }
+    .codex-aside-revue a:hover { color: var(--color-evato-amber-bright); }
     .codex-nav-link:hover {
       color: var(--color-evato-amber-bright);
       border-left-color: var(--color-evato-amber);

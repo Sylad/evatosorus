@@ -3,6 +3,8 @@ import { formatRating } from '../../lib/format-count.mjs';
 import CodexLayout from '../../layouts/CodexLayout.astro';
 import { FILMS, SAGA_LABELS } from '../../data/films';
 import { getSpeciesById } from '../../data/species';
+import { decouvertesOfFilm } from '../../data/veille.mjs';
+import { formatDay } from '../../lib/format-date.mjs';
 
 export function getStaticPaths() {
   return FILMS.map((f) => ({ params: { id: f.id } }));
@@ -15,6 +17,9 @@ if (!film) return Astro.redirect('/films/');
 const cast = (film.speciesIds ?? [])
   .map((sid) => getSpeciesById(sid))
   .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+// L29 — veille : actualité datée et sourcée du film (suite annoncée, etc.).
+const actualites = decouvertesOfFilm(film.id);
 
 const idx = FILMS.findIndex((f) => f.id === film.id);
 const prev = idx > 0 ? FILMS[idx - 1] : null;
@@ -48,6 +53,14 @@ const next = idx < FILMS.length - 1 ? FILMS[idx + 1] : null;
             <p>{film.iconicScene}</p>
           </div>
         )}
+
+        {actualites.map((d) => (
+          <div class="film-iconic film-news">
+            <h2>Actualité · {formatDay(d.date)}</h2>
+            <p>{d.text}</p>
+            <p class="film-news-more"><a href={`/decouvertes/#${d.id}`}>Sources et autres découvertes</a></p>
+          </div>
+        ))}
 
         <div class="film-links">
           {film.trailerUrl && (
@@ -203,6 +216,17 @@ const next = idx < FILMS.length - 1 ? FILMS[idx + 1] : null;
       margin: 0;
       font-style: italic;
       color: var(--color-evato-bone);
+    }
+    .film-news p { font-style: normal; line-height: 1.6; }
+    .film-news .film-news-more { margin-top: 0.5rem; }
+    .film-news a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.3rem 0;
+      color: var(--color-evato-amber-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .film-links {
       display: flex;

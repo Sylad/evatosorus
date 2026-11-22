@@ -1,7 +1,24 @@
 {
   "project": "evatosorus",
-  "generated": "2026-11-20 11:51",
+  "generated": "2026-11-22 11:40",
   "entries": [
+    {
+      "slug": "2026-11-22-une-page-decouvertes-et-des-fiches-revues-avec-leurs-sources",
+      "title": "Une page Découvertes et des fiches revues avec leurs sources",
+      "date": "2026-11-22",
+      "lots": [
+        "L29"
+      ],
+      "captures": [
+        "captures/L29-decouvertes-telephone.png",
+        "captures/L29-fiche-revue-tyrannosaure.png"
+      ],
+      "alts": [
+        "La page Découvertes récentes sur téléphone : le bandeau « Contenu revu le 22 novembre 2026 », revue trimestrielle et prochaine en février 2027, puis la première actualité, la suite de Jurassic World : Rebirth, avec sa source TheWrap datée du 6 août 2026",
+        "Bas de la fiche du Tyrannosaure sur ordinateur : un encadré renvoie à l'actualité sur Nanotyrannus, puis un second encadré « Fiche revue le 22 novembre 2026 » explique la correction et liste deux sources datées"
+      ],
+      "html": "<p>Le site suit désormais l'actualité de la paléontologie, avec une revue <strong>tous les trois mois</strong>.</p>\n<ul><li>Nouvelle page <strong>Découvertes</strong>, dans le menu : nouvelles espèces, études, films et documentaires, chacun avec ses sources en ligne et leur date. La date de la dernière revue s'affiche aussi en bas du menu, sur toutes les pages.</li><li>Deux espèces décrites en 2026 entrent dans le codex : <strong>Spinosaurus mirabilis</strong>, au Niger, et <strong>Nagatitan</strong>, en Thaïlande.</li><li>Des fiches sont corrigées et le disent : Tyrannosaure, Spinosaure, Nanotyrannus, Aberratiodontus. Chaque fiche revue indique la date, ce qui a changé et ses sources.</li><li>La fiche du film Jurassic World : Rebirth annonce où en est sa suite.</li><li>Les fiches sans illustration le disent en toutes lettres, au lieu d'un cadre vide légendé « Référence muséale ».</li></ul>"
+    },
     {
       "slug": "2026-11-20-la-carte-previent-quand-son-fond-ne-charge-pas",
       "title": "La carte prévient quand son fond ne charge pas",

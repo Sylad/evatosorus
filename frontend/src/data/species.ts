@@ -7,6 +7,7 @@
 
 import type { Species, SpeciesIndex } from './species.types';
 import { SPECIES_SEED, SPECIES_INDEX_FALLBACK } from './species.seed';
+import { REVISIONS } from './veille.mjs';
 
 let merged: SpeciesIndex = SPECIES_INDEX_FALLBACK;
 
@@ -28,6 +29,19 @@ try {
   }
 } catch {
   // No generated file yet → fallback seed only. Normal on a fresh checkout.
+}
+
+// L29 — corrections de la veille (data/veille.mjs) : dernier mot sur le seed et l'import,
+// chacune datée et sourcée, affichée sur la fiche (« Fiche revue le … »).
+const revised = applyRevisions(merged.species);
+merged = { ...merged, species: revised, count: revised.length };
+
+export function applyRevisions(list: Species[]): Species[] {
+  const byId = new Map(REVISIONS.map((r) => [r.id, r]));
+  return list.map((s) => {
+    const patch = byId.get(s.id)?.patch;
+    return patch ? { ...s, ...patch } : s;
+  });
 }
 
 export const SPECIES_INDEX = merged;
