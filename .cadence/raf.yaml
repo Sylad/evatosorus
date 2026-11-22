@@ -328,10 +328,12 @@ lots:
   - id: L29
     title: "Veille et enrichissement régulier du contenu (consigne Sylvain 02-10) : rechercher des informations à jour (découvertes et publications paléontologiques récentes, nouvelles espèces, films et documentaires), les vérifier sur des sources en ligne citées et datées, compléter et corriger les fiches et les pages ; images seulement si libres de droits ou créées pour le site ; fixer un rythme de revue et afficher la date de dernière mise à jour"
     public: "Un site tenu à jour : découvertes récentes et fiches révisées régulièrement"
-    status: todo
+    status: doing
     estimate: 1
     visible: true
     created: 2026-10-02
+    started: 2026-11-22
+    ux: { date: 2026-11-22, verdict: "conforme — revue UX courte (tmp/ux-evato-L29.md) ; mineur : tiroir à 390×844, « À propos » sous le bord sans indice de défilement" }
   - id: L30
     title: "Titres : plancher de 1,5rem pour le titre d'une fiche espèce, avec césure douce posée au build dans les noms qui ne tiennent pas (environ 77 à 320 px, dont Micropachycephalosaurus aujourd'hui plus petit que son nom scientifique) ; taille uniforme par grille de vitrines (20,7 à 28,8 px aujourd'hui) — revue UX du 02-10"
     public: "Des titres de fiches plus grands sur les petits téléphones"
