@@ -586,9 +586,12 @@ lots:
       - { date: 2026-11-20, text: "20-11 QA prod conforme (d3efce4, 5 pages × 1440/390, repli tuiles OK) — rapport tmp/qa-L52.md" }
   - id: L53
     title: "Test d'ancres du Plan de travail dépendant du plan : il prend le premier [id^=lot-] et exige qu'il arrive en haut (0–32 px à 1440), faux quand ce lot ne peut pas défiler jusqu'en haut — rouge depuis L29 done (3b10992, #lot-L29 à 80 px) ; bloque la livraison de L29"
-    status: todo
+    status: done
     estimate: 1
     created: 2026-11-22
+    started: 2026-11-22
+    review: { date: 2026-11-22, verdict: "conforme (relu par le lead : ancre choisie parmi celles qui peuvent défiler en haut, repli sur un titre de section de même marge, échec explicite sinon ; vérification inchangée ; rouge quand on fausse la marge)", commit: 0d46f05811dfbaaad26c52b88cc61e936a2b90d1 }
+    finished: 2026-11-22
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
