@@ -49,3 +49,20 @@ docs:
   articles:
     - repo: ../claude-code-codex
       file: frontend/src/pages/case-studies/evatosorus.astro
+
+# Analyse statique (L54, D-31 du registre parent, cadence analyse L801, cadence ≥ 2.0.18) : la porte de chaque
+# `cadence run` la joue ; l'existant est figé par la base (`cadence analyse --init`), seules les violations nouvelles
+# échouent. Pile JS/TS seulement (aucun Python dans le dépôt, donc pas de ruff). Les fichiers .astro ne sont pas lus
+# par ESLint (pas de parseur astro) ni par tsc ; ts/tsx/mjs/js de frontend/ et scripts/ le sont.
+# Mesures du 2026-11-25 (worktree, Big-Blue) : eslint ~6,5 s, 137 violations figées sur 35 fichiers ;
+# tsc ~2,7 s, 1 erreur figée (TS2352, src/data/species.ts:17).
+analyse:
+  tools:
+    # ESLint 9 + typescript-eslint + eslint-plugin-sonarjs (recommended), seuils de cadence dans frontend/eslint.config.mjs :
+    # max-lines 400, max-lines-per-function 80, max-depth 4, max-params 5, complexity 15, sonarjs/cognitive-complexity 15.
+    - name: eslint
+      command: 'scripts/avec-node.sh frontend/node_modules/.bin/eslint -c frontend/eslint.config.mjs scripts frontend -f json'
+      format: eslint-json
+    - name: tsc
+      command: 'cd frontend && ../scripts/avec-node.sh node_modules/.bin/tsc --noEmit -p . --pretty false'
+      format: tsc

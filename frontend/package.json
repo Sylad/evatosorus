@@ -14,7 +14,9 @@
     "import:paleobiodb": "node ../scripts/import-paleobiodb.mjs",
     "ollama:species": "node ../scripts/propose-species-ollama.mjs",
     "enrich:species": "node ../scripts/enrich-species.mjs",
-    "test:scripts": "node --test ../scripts/*.test.mjs"
+    "test:scripts": "node --test ../scripts/*.test.mjs",
+    "lint": "cd .. && frontend/node_modules/.bin/eslint -c frontend/eslint.config.mjs scripts frontend",
+    "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
@@ -34,8 +36,15 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/leaflet": "^1.9.22",
-    "playwright-core": "1.65.1"
+    "@types/node": "^22.20.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-sonarjs": "^4.2.2",
+    "globals": "^17.14.0",
+    "playwright-core": "1.65.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
     "vite": "8.3.8"
