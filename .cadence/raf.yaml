@@ -621,6 +621,7 @@ lots:
     title: "Décalages au chargement ≥ 0,1 (D-53, QA f6fc12b) : /about/ 1440 (vidéo du hero sans dimensions, 0,127), /carte/ 390 (p.map-note, 0,113), / 390 (div.landing-stats, 0,104) ; réserver la place ; mesure à confirmer en vrai Chrome (mini-blue), Playwright ne fait pas foi"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-02, sha: bce5034629ed30b624595a638c3e2d67358d9e8f }
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "compliant — 14/14 verts, 10 rouges sans le correctif, polices auto-hébergées, CLS à confirmer en vrai Chrome (mini-blue)", commit: 60bd3e158621489e9a683e67ae7253f66a7071fc }
