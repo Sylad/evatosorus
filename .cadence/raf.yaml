@@ -613,6 +613,7 @@ lots:
     estimate: 1
     created: 2026-12-02
     started: 2026-12-02
+    review: { date: 2026-12-02, verdict: "conforme — revue de code : 4/8 tests rouges sans correctif, 8/8 verts à 7ae49fe ; mesure de mise en page sur 50 routes × 2 tailles (1695 img) : aucune lazy au premier écran, aucune déformée ; 2 mineurs (seuil 0,75 testé sur 2 fiches sur 24, throw de image-size.mjs sans test). Rapport tmp/lead/revue-evatosorus-L55.md", commit: 7ae49fe607026eda02118ac5d09f28aa5dbd80fb }
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
