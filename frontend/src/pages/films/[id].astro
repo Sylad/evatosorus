@@ -5,6 +5,7 @@ import { FILMS, SAGA_LABELS } from '../../data/films';
 import { getSpeciesById } from '../../data/species';
 import { decouvertesOfFilm } from '../../data/veille.mjs';
 import { formatDay } from '../../lib/format-date.mjs';
+import { imageSize } from '../../lib/image-size.mjs';
 
 export function getStaticPaths() {
   return FILMS.map((f) => ({ params: { id: f.id } }));
@@ -41,7 +42,7 @@ const next = idx < FILMS.length - 1 ? FILMS[idx + 1] : null;
 
     <div class="film-grid">
       <div class="film-poster" data-lightbox>
-        <img src={film.posterUrl} alt={`Affiche de ${film.title}`} />
+        <img src={film.posterUrl} alt={`Affiche de ${film.title}`} {...imageSize(film.posterUrl)} loading="eager" fetchpriority="high" />
       </div>
 
       <div class="film-body">
@@ -81,7 +82,7 @@ const next = idx < FILMS.length - 1 ? FILMS[idx + 1] : null;
         <div class="cast-grid">
           {cast.map((s) => (
             <a href={`/especes/${s.id}/`} class="cast-card">
-              {s.imageUrl && <img src={s.imageUrl} alt={s.commonName ?? s.name} loading="lazy" />}
+              {s.imageUrl && <img src={s.imageUrl} alt={s.commonName ?? s.name} {...imageSize(s.imageUrl)} loading="lazy" decoding="async" />}
               <span class="cast-name">{s.commonName ?? s.name}</span>
               <span class="cast-sci">{s.name}</span>
             </a>

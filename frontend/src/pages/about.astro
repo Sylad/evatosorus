@@ -3,6 +3,7 @@ import CodexLayout from '../layouts/CodexLayout.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 import { SPECIES_INDEX } from '../data/species';
 import { formatCount } from '../lib/format-count.mjs';
+import { imageSize } from '../lib/image-size.mjs';
 ---
 <CodexLayout
   title="À propos — Evatosorus"
@@ -24,7 +25,7 @@ import { formatCount } from '../lib/format-count.mjs';
     <figure class="about-hero">
       <video data-pausable autoplay loop muted playsinline preload="auto" poster="/hero-trex.jpg">
         <source src="/hero-trex-3.mp4" type="video/mp4" />
-        <img src="/hero-trex.jpg" alt="" />
+        <img src="/hero-trex.jpg" alt="" {...imageSize('/hero-trex.jpg')} loading="eager" />
       </video>
     </figure>
 

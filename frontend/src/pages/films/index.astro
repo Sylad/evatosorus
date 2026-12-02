@@ -3,6 +3,7 @@ import { formatRating } from '../../lib/format-count.mjs';
 import CodexLayout from '../../layouts/CodexLayout.astro';
 import MotionToggle from '../../components/MotionToggle.astro';
 import { FILMS, FILMS_BY_SAGA, SAGA_LABELS } from '../../data/films';
+import { imageSize } from '../../lib/image-size.mjs';
 
 const sagaOrder: Array<keyof typeof FILMS_BY_SAGA> = ['park', 'world', 'rebirth'];
 ---
@@ -15,7 +16,7 @@ const sagaOrder: Array<keyof typeof FILMS_BY_SAGA> = ['park', 'world', 'rebirth'
   <div class="films-hero">
     <video data-pausable autoplay loop muted playsinline preload="auto" poster="/hero-trex.jpg">
       <source src="/hero-trex-2.mp4" type="video/mp4" />
-      <img src="/hero-trex.jpg" alt="" />
+      <img src="/hero-trex.jpg" alt="" {...imageSize('/hero-trex.jpg')} loading="eager" />
     </video>
     <div class="films-hero-overlay">
       <p class="codex-eyebrow">cinéma</p>
@@ -35,9 +36,12 @@ const sagaOrder: Array<keyof typeof FILMS_BY_SAGA> = ['park', 'world', 'rebirth'
     </p>
   </header>
 
-  {sagaOrder.map((saga) => {
+  {sagaOrder.map((saga, sagaIndex) => {
     const films = FILMS_BY_SAGA[saga];
     if (!films.length) return null;
+    // L55 : les affiches du premier cycle entrent dans le premier écran (1440×900 et
+    // 390×844, sous la vidéo) : chargement immédiat ; les suivantes attendent le défilement.
+    const loading = sagaIndex === 0 ? 'eager' : 'lazy';
     return (
       <section class="saga-block">
         <h2 class="saga-title">{SAGA_LABELS[saga]}</h2>
@@ -45,7 +49,7 @@ const sagaOrder: Array<keyof typeof FILMS_BY_SAGA> = ['park', 'world', 'rebirth'
           {films.map((f) => (
             <a href={`/films/${f.id}/`} class="film-card">
               <div class="poster">
-                <img src={f.posterUrl} alt={`Affiche de ${f.title}`} loading="lazy" />
+                <img src={f.posterUrl} alt={`Affiche de ${f.title}`} {...imageSize(f.posterUrl)} loading={loading} decoding="async" />
                 <span class="year">{f.year}</span>
               </div>
               <div class="film-meta">

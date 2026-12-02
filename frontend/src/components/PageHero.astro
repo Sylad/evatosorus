@@ -11,13 +11,14 @@ interface Props {
   title: string;
 }
 import MotionToggle from './MotionToggle.astro';
+import { imageSize } from '../lib/image-size.mjs';
 const { videoSrc, poster = '/hero-trex.jpg', eyebrow, title } = Astro.props;
 ---
 <MotionToggle />
 <div class="page-hero">
   <video data-pausable autoplay loop muted playsinline preload="auto" poster={poster}>
     <source src={videoSrc} type="video/mp4" />
-    <img src={poster} alt="" />
+    <img src={poster} alt="" {...imageSize(poster)} loading="eager" />
   </video>
   <div class="page-hero-overlay">
     {eyebrow && <p class="page-hero-eyebrow">{eyebrow}</p>}

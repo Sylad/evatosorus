@@ -3,6 +3,7 @@ import { fitStyle, longestWordEm, LS } from '../lib/title-fit.mjs';
 import CodexLayout from '../layouts/CodexLayout.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 import { formatCount } from '../lib/format-count.mjs';
+import { imageSize } from '../lib/image-size.mjs';
 import { SPECIES, getSpeciesVideos, TAXON_GROUP_LABELS, DIET_LABELS } from '../data/species';
 
 const showcaseIds = [
@@ -103,7 +104,7 @@ const visitPaths = [
   <section class="vitrine-hero" aria-labelledby="vitrine-title">
     <video data-pausable autoplay loop muted playsinline preload="auto" poster="/species-life/tyrannosaurus-rex-openart-20260528.jpg">
       <source src="/tyrannosaurus-rex-openart-20260528b-1.mp4" type="video/mp4" />
-      <img src="/species-life/tyrannosaurus-rex-openart-20260528.jpg" alt="" />
+      <img src="/species-life/tyrannosaurus-rex-openart-20260528.jpg" alt="" {...imageSize('/species-life/tyrannosaurus-rex-openart-20260528.jpg')} loading="eager" />
     </video>
     <div class="vitrine-hero-overlay">
       <p class="page-kicker">espèces vitrines</p>
@@ -165,6 +166,7 @@ const visitPaths = [
             <img
               src={species.lifeRestorationUrl ?? species.imageUrl}
               alt={species.commonName ?? species.name}
+              {...imageSize((species.lifeRestorationUrl ?? species.imageUrl)!)}
               loading="lazy"
               decoding="async"
             />

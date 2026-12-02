@@ -169,7 +169,7 @@ export function PaleoMap({ markers }: { markers: Marker[] }) {
           <div class="evato-popup-loc">${escHtml(first.country)}${total > 1 ? ` · ${especes(total)}` : ''}</div>
           ${group.slice(0, 5).map((g) => `
             <a class="evato-popup-link" href="/especes/${encodeURIComponent(g.speciesId)}/">
-              ${g.imageUrl ? `<img src="${escHtml(g.imageUrl)}" alt="" />` : '<span class="popup-fallback">𓆗</span>'}
+              ${g.imageUrl ? `<img src="${escHtml(g.imageUrl)}" alt="" width="44" height="44" loading="lazy" decoding="async" />` : '<span class="popup-fallback">𓆗</span>'}
               <span>
                 <strong>${escHtml(g.commonName ?? g.name)}</strong>
                 <em>${escHtml(g.name)}</em>

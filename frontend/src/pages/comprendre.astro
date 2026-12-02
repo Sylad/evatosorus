@@ -1,6 +1,7 @@
 ---
 import CodexLayout from '../layouts/CodexLayout.astro';
 import { fitStyle, LS } from '../lib/title-fit.mjs';
+import { imageSize } from '../lib/image-size.mjs';
 ---
 
 <CodexLayout
@@ -19,7 +20,7 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
           incomplets, et une science qui change encore.
         </p>
       </div>
-      <img src="/species-life/tyrannosaurus-rex-openart-20260528.jpg" alt="Tyrannosaurus rex dans une forêt du Crétacé" />
+      <img src="/species-life/tyrannosaurus-rex-openart-20260528.jpg" alt="Tyrannosaurus rex dans une forêt du Crétacé" {...imageSize('/species-life/tyrannosaurus-rex-openart-20260528.jpg')} loading="eager" fetchpriority="high" />
     </header>
 
     <section class="truth-strip" aria-label="Repères rapides">
@@ -39,7 +40,8 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
 
     <section class="learn-grid">
       <article class="learn-card wide">
-        <img src="/species-life/velociraptor-mongoliensis-openart-20260528.jpg" alt="Velociraptor dans un paysage sableux" />
+        {/* L55 : le haut de cette carte affleure au bas du premier écran à 1440×900, chargement immédiat. */}
+        <img src="/species-life/velociraptor-mongoliensis-openart-20260528.jpg" alt="Velociraptor dans un paysage sableux" {...imageSize('/species-life/velociraptor-mongoliensis-openart-20260528.jpg')} loading="eager" decoding="async" />
         <div>
           <p class="page-kicker">fiction vs science</p>
           <h2>Le cinéma a changé leur image, parfois trop.</h2>
@@ -53,7 +55,7 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
       </article>
 
       <article class="learn-card">
-        <img src="/species-life/archaeopteryx-lithographica-openart-20260528.jpg" alt="Archaeopteryx dans une forêt jurassique" />
+        <img src="/species-life/archaeopteryx-lithographica-openart-20260528.jpg" alt="Archaeopteryx dans une forêt jurassique" {...imageSize('/species-life/archaeopteryx-lithographica-openart-20260528.jpg')} loading="lazy" decoding="async" />
         <h2>Les plumes ne servent pas qu’à voler.</h2>
         <p>
           Chez beaucoup de théropodes, elles ont pu servir à isoler, séduire,
@@ -63,7 +65,7 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
       </article>
 
       <article class="learn-card">
-        <img src="/species-life/mosasaurus-hoffmanni-openart-20260528.jpg" alt="Mosasaurus dans une mer du Crétacé" />
+        <img src="/species-life/mosasaurus-hoffmanni-openart-20260528.jpg" alt="Mosasaurus dans une mer du Crétacé" {...imageSize('/species-life/mosasaurus-hoffmanni-openart-20260528.jpg')} loading="lazy" decoding="async" />
         <h2>“Dinosaure marin” est presque toujours faux.</h2>
         <p>
           Les grands reptiles marins du Mésozoïque appartenaient à d’autres
@@ -72,7 +74,7 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
       </article>
 
       <article class="learn-card">
-        <img src="/species-life/triceratops-horridus-openart-20260528.jpg" alt="Triceratops dans une plaine du Crétacé" />
+        <img src="/species-life/triceratops-horridus-openart-20260528.jpg" alt="Triceratops dans une plaine du Crétacé" {...imageSize('/species-life/triceratops-horridus-openart-20260528.jpg')} loading="lazy" decoding="async" />
         <h2>Les fossiles ne donnent pas tout.</h2>
         <p>
           Un squelette raconte une architecture, rarement toute une vie. Couleur,
@@ -82,7 +84,7 @@ import { fitStyle, LS } from '../lib/title-fit.mjs';
       </article>
 
       <article class="learn-card">
-        <img src="/species-life/spinosaurus-aegyptiacus-openart-20260528.jpg" alt="Spinosaurus près de l’eau" />
+        <img src="/species-life/spinosaurus-aegyptiacus-openart-20260528.jpg" alt="Spinosaurus près de l’eau" {...imageSize('/species-life/spinosaurus-aegyptiacus-openart-20260528.jpg')} loading="lazy" decoding="async" />
         <h2>La science change, et c’est normal.</h2>
         <p>
           Spinosaurus en est le meilleur exemple : posture, nage, queue, voile,

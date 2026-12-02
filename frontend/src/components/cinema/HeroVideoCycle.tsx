@@ -18,6 +18,9 @@ const PRELOAD_LEAD_MS = 6_000;
 // Image fixe (1600 px, ~180 Ko) : affichée sous les vidéos le temps qu'elles
 // démarrent, et seule en mouvement réduit.
 const POSTER = '/hero-trex-poster.jpg';
+// L55 : dimensions intrinsèques du poster (1600×1200), vérifiées par scripts/images-dist.test.mjs.
+const POSTER_WIDTH = 1600;
+const POSTER_HEIGHT = 1200;
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +95,7 @@ export function HeroVideoCycle() {
   return (
     <>
       <div className="hero-video-stack" aria-hidden="true">
-        <img className="hero-poster" src={POSTER} alt="" decoding="async" fetchPriority="high" />
+        <img className="hero-poster" src={POSTER} alt="" width={POSTER_WIDTH} height={POSTER_HEIGHT} loading="eager" decoding="async" fetchPriority="high" />
         {VIDEOS.map((src, i) =>
           mounted(i) ? (
             <video

@@ -29,6 +29,10 @@ const entries = (news as { entries: NewsEntry[] }).entries;
 
 const formatDate = formatDay;
 
+// L55 : la toute première capture de la page affleure au bas du premier écran à 1440×900 :
+// chargement immédiat pour elle seule, les autres attendent le défilement.
+const firstCaptured = entries.find((e) => e.captures.length > 0)?.slug;
+
 // Dimensions lues dans l'en-tête PNG (IHDR) : réservent la place des captures,
 // pas de saut de mise en page au chargement.
 const pngSize = (rel: string) => {
@@ -107,7 +111,7 @@ const pngSize = (rel: string) => {
                           width={width}
                           height={height}
                           style={`aspect-ratio: ${width} / ${height}`}
-                          loading="lazy"
+                          loading={e.slug === firstCaptured && i === 0 ? 'eager' : 'lazy'}
                           decoding="async"
                         />
                       </a>

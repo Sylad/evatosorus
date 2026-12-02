@@ -13,6 +13,7 @@ import { fitStyle, hyphenateName, LS, ICONIC_CARD_MAX_EM } from '../lib/title-fi
 
 import { PERIODS, PERIODS_BY_ID } from '../data/periods';
 import { SPECIES } from '../data/species';
+import { imageSize } from '../lib/image-size.mjs';
 
 // Une seule ligne d'iconiques, triées par Ma décroissant (du plus
 // ancien au plus récent — sens de lecture de la frise gauche→droite).
@@ -87,7 +88,7 @@ const toWidth = (start: number, end: number) => `${((start - end) / SPAN) * 100}
         data-period={sp.period}
       >
         <span class="meso-iconic-img" style={`--accent:${PERIODS_BY_ID[sp.period].accentColor};`}>
-          {sp.image ? <img src={sp.image} alt={sp.common} loading="lazy" /> : <span class="meso-iconic-fallback">𓆗</span>}
+          {sp.image ? <img src={sp.image} alt={sp.common} {...imageSize(sp.image)} loading="lazy" decoding="async" /> : <span class="meso-iconic-fallback">𓆗</span>}
         </span>
         <span class="meso-iconic-name" style={fitStyle(sp.common, LS.card)}>{hyphenateName(sp.common, LS.card, ICONIC_CARD_MAX_EM)}</span>
         <span class="meso-iconic-range">{sp.early}—{sp.late} Ma</span>

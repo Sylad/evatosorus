@@ -7,6 +7,7 @@ import { formatDecimal, formatMass, formatMassLong } from '../../lib/format-coun
 import { fitStyle, LS, softHyphenate, SPECIES_TITLE_MAX_EM } from '../../lib/title-fit.mjs';
 import { formatDay } from '../../lib/format-date.mjs';
 import { revisionOf, decouvertesOf } from '../../data/veille.mjs';
+import { imageSize } from '../../lib/image-size.mjs';
 
 export function getStaticPaths() {
   return SPECIES.map((s) => ({ params: { id: s.id } }));
@@ -17,6 +18,13 @@ const s = getSpeciesById(id!);
 if (!s) return Astro.redirect('/codex/');
 
 const period = PERIODS_BY_ID[s.periodId];
+
+// L55 : l'image squelette/fossile s'affiche sous la reconstitution. Sous une reconstitution
+// en paysage (hauteur ≤ 0,75 × largeur), son haut entre dans le premier écran à 1440×900
+// (≈ 743 px pour un 16:9) et à 390×844 : chargement immédiat. Sous une reconstitution en
+// hauteur (Coelophysis, 1,26), elle commence sous le premier écran aux deux largeurs : lazy.
+const mainSize = s.lifeRestorationUrl ? imageSize(s.lifeRestorationUrl) : null;
+const secondaryLoading = mainSize && mainSize.height / mainSize.width <= 0.75 ? 'eager' : 'lazy';
 const otherSameGroup = SPECIES
   .filter((x) => x.taxonGroup === s.taxonGroup && x.id !== s.id)
   .slice(0, 6);
@@ -262,6 +270,9 @@ const speciesInsights = [
           <img
             src={s.lifeRestorationUrl ?? s.imageUrl}
             alt={s.commonName ?? s.name}
+            {...imageSize((s.lifeRestorationUrl ?? s.imageUrl)!)}
+            loading="eager"
+            fetchpriority="high"
           />
         ) : (
           // L29 : le glyphe 𓆗 n'existe dans aucune police du site (cadre vide) et la légende
@@ -278,7 +289,7 @@ const speciesInsights = [
         {/* Image secondaire : squelette/fossile, affiché sous l'image principale si on a aussi un paleo-art. */}
         {s.lifeRestorationUrl && s.imageUrl && (
           <div class="detail-secondary">
-            <img src={s.imageUrl} alt={`Squelette ou fossile de ${s.commonName ?? s.name}`} loading="lazy" />
+            <img src={s.imageUrl} alt={`Squelette ou fossile de ${s.commonName ?? s.name}`} {...imageSize(s.imageUrl)} loading={secondaryLoading} decoding="async" />
             <p class="image-caption">
               Squelette / fossile
               {s.imageCredit && <span class="image-credit"> · © {s.imageCredit}</span>}
@@ -409,7 +420,7 @@ const speciesInsights = [
           {otherSameGroup.map((o) => (
             <a href={`/especes/${o.id}/`} class="related-card">
               {/* L52 : alt vide — le nom suit dans le même lien, un alt identique le faisait lire deux fois. */}
-              {o.imageUrl && <img src={o.imageUrl} alt="" loading="lazy" />}
+              {o.imageUrl && <img src={o.imageUrl} alt="" {...imageSize(o.imageUrl)} loading="lazy" decoding="async" />}
               <span class="related-name">{o.commonName ?? o.name}</span>
             </a>
           ))}
