@@ -619,9 +619,10 @@ lots:
     finished: 2026-12-02
   - id: L56
     title: "Décalages au chargement ≥ 0,1 (D-53, QA f6fc12b) : /about/ 1440 (vidéo du hero sans dimensions, 0,127), /carte/ 390 (p.map-note, 0,113), / 390 (div.landing-stats, 0,104) ; réserver la place ; mesure à confirmer en vrai Chrome (mini-blue), Playwright ne fait pas foi"
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-12-02
+    started: 2026-12-02
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
