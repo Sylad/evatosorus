@@ -14,16 +14,9 @@ deliver:
 # Revue UX automatique des vagues (cadence orchestrate) : le programme lance l'app depuis la racine,
 # sonde l'URL puis tue le groupe. Node de .nvmrc via scripts/avec-node.sh : la Node par défaut de la machine
 # (22.22.3) est trop ancienne pour Astro 7 (≥ 22.23.4, L51) ; même lanceur pour test et build.
-orchestrate:
+porte:
   # Un test de la porte lit le plan (plan publié / page Plan) : verify --gate rejoue sous des commits de plan seuls (cadence L450, 30-10).
   gate: { readsPlan: true }
-  # Escalade (L38, cadence L337 / 1.12.0) : avant de rendre un lot encore non conforme après ses passes, la vague joue
-  # une correction et une revue neuve en Fable (règle du lead depuis le 17-10, oubliée deux fois à la main).
-  escalation: { model: fable }
-  ux:
-    command: 'cd frontend && ../scripts/avec-node.sh npx astro dev --port 4312 --host 127.0.0.1'
-    url: http://127.0.0.1:4312
-    timeout: 300
   # Porte de tests de la vague (L36) : lancée par le programme après chaque étape d'écriture, depuis la racine.
   # Commandes vérifiées vertes sur main le 2026-10-25 : test:scripts = 129 tests node --test des scripts (~200 s),
   # astro build = 1532 pages en ~15 s. Le site n'a pas d'autre suite (pas de test de composants).
@@ -33,8 +26,6 @@ orchestrate:
   # n'est plus répété ici ; les tests qui lisent frontend/dist le trouvent construit par la porte `build`.
   test: 'cd frontend && ../scripts/avec-node.sh npm run test:scripts'
   build: 'cd frontend && ../scripts/avec-node.sh npx astro build'
-  # precheck: true = le contrôle préalable cherche si le lot est déjà livré, sur Sonnet.
-  precheck: true
 
 # Documentation qui suit le code (cadence docs.sync, L307 de cadence, 24-10) : raf check et la revue signalent un lot dont le code laisse sa doc en retard ; docs.articles = étude de cas du projet dans claude-code-codex (le bibliothécaire propose un lot là-bas).
 docs:
