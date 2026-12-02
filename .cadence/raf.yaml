@@ -603,6 +603,7 @@ lots:
     title: "D-31 du registre parent : adopter cadence analyse (L801, cadence ≥ 2.0.18) — déclarer analyse: dans cadence.yaml avec les outils de la pile du projet (JS/TS : ESLint + typescript-eslint + eslint-plugin-sonarjs avec les seuils de cadence : max-lines 400, max-lines-per-function 80, max-depth 4, max-params 5, complexity 15, cognitive-complexity 15, plus tsc ; Python : ruff), base figée à l'existant (cadence analyse --init), aucune correction de l'existant ; la porte de cadence run le joue ensuite à chaque lot. Mesurer le temps ajouté à la porte (cible < 1 min) et le nombre de violations figées par outil, à rendre dans le rapport"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-02, sha: f6fc12b855c1057182a1b05f801e167adcc95fff }
     created: 2026-11-24
     started: 2026-11-25
     review: { date: 2026-11-25, verdict: "conforme Relu par le lead : eslint (scripts + frontend, seuils dans frontend/eslint.config.mjs figés par configs:) et tsc, devDependencies et scripts lint/typecheck seulement ; base 138 + 1 écrite par le lead (permissions du run) ; .astro hors analyse (pas de parseur), dit dans cadence.yaml ; remarque : un commit fixup! non fusionné", commit: e185a9c394d45efd370bc63703a96d2320eead77 }
@@ -611,6 +612,7 @@ lots:
     title: "Images (D-53, règles « lazy-load sous le pli » et mise en page stable) : chaque <img> du site porte width et height (ou aspect-ratio) pour qu'aucune image ne décale la page en chargeant ; les images sous le premier écran en loading=\"lazy\", celle du haut de page en chargement immédiat avec fetchpriority=\"high\" ; test sur le build (dist) qui vérifie ces attributs pour chaque page. Lot témoin de l'essai D-54 (Projets de l'app contre cadence run)"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-02, sha: f6fc12b855c1057182a1b05f801e167adcc95fff }
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme — revue de code : 4/8 tests rouges sans correctif, 8/8 verts à 7ae49fe ; mesure de mise en page sur 50 routes × 2 tailles (1695 img) : aucune lazy au premier écran, aucune déformée ; 2 mineurs (seuil 0,75 testé sur 2 fiches sur 24, throw de image-size.mjs sans test). Rapport tmp/lead/revue-evatosorus-L55.md", commit: 7ae49fe607026eda02118ac5d09f28aa5dbd80fb }
