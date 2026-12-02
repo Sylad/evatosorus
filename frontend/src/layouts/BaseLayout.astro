@@ -9,12 +9,20 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Polices du premier écran à précharger en plus de Cinzel : fichiers de public/fonts/
+      (ex. 'crimson-text-latin-400-normal.woff2'), ou { file, media } quand la police ne
+      sert qu'à une largeur (pas de préchargement inutile, cf. index.astro). L56 : sans préchargement, la police
+      n'est demandée qu'après lecture du CSS ; le texte s'affiche d'abord en police de
+      repli, change de nombre de lignes à l'arrivée de Crimson Text, et tout ce qui
+      suit saute. */
+  preloadFonts?: (string | { file: string; media: string })[];
 }
 
 const {
   title = 'Evatosorus — Codex Mésozoïque',
   description = 'Un codex visuel des dinosaures — Trias, Jurassique, Crétacé.',
   ogImage = '/og-image.jpg',
+  preloadFonts = [],
 } = Astro.props;
 
 // L27 — index léger (slug + date, jamais le texte) des Nouveautés, pour la pastille
@@ -39,6 +47,9 @@ const ogImageAbs = new URL(ogImage, Astro.site ?? 'https://evatosorus.pages.dev'
 
     <!-- Police du logo et des titres, auto-hébergée (cf global.css) : préchargée pour limiter le saut Georgia → Cinzel. -->
     <link rel="preload" href="/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {preloadFonts.map((f) => typeof f === 'string'
+      ? <link rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossorigin />
+      : <link rel="preload" href={`/fonts/${f.file}`} as="font" type="font/woff2" crossorigin media={f.media} />)}
 
     <!-- Open Graph + Twitter Cards : preview T-Rex 1200x630. -->
     <meta property="og:title" content={title} />

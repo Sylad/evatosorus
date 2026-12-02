@@ -13,6 +13,15 @@ import NewsBadge from '../components/NewsBadge.astro';
 const totalSpecies = formatCount(SPECIES.length);
 ---
 <BaseLayout
+  preloadFonts={[
+    // L56 : texte du premier écran (accroche, « Avant nous… ») en Crimson Text, chargé
+    // d'avance pour ne pas changer de nombre de lignes après coup et faire sauter les
+    // chiffres du bas (div.landing-stats). Graisses lues sur la page rendue : 600
+    // au téléphone (accroche et citation), 400 italique + 600 italique au-delà.
+    'crimson-text-latin-600-italic.woff2',
+    { file: 'crimson-text-latin-600-normal.woff2', media: '(max-width: 639px)' },
+    { file: 'crimson-text-latin-400-italic.woff2', media: '(min-width: 640px)' },
+  ]}
   title="Evatosorus — Codex Mésozoïque"
   description="Un codex visuel des dinosaures — Trias, Jurassique, Crétacé. Plus de 1 500 espèces, paleo-art domaine public."
 >

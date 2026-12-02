@@ -70,7 +70,11 @@ const sites = [...markers.reduce((acc, m) => {
     ))}
   </ul>
 
-  <PaleoMap client:only="react" markers={markers} />
+  {/* La carte n'existe qu'une fois le JS chargé (client:only) : sa hauteur (600 px,
+      .paleo-map de PaleoMap.tsx) est réservée d'avance, sinon la note et la liste
+      dessous sautaient de 600 px à l'arrivée de la carte (L56, D-53). Sans JS, rien
+      n'est réservé : le message noscript prend la place. */}
+  <div class="map-slot"><PaleoMap client:only="react" markers={markers} /></div>
   <noscript>
     <p class="map-noscript">
       La carte interactive demande JavaScript, désactivé dans ce navigateur. Ses
@@ -191,6 +195,9 @@ const sites = [...markers.reduce((acc, m) => {
     .map-sites li { padding: 0.35rem 0; border-bottom: 1px dashed rgba(212, 165, 94, 0.15); line-height: 1.6; }
     .map-sites-country { display: block; color: var(--color-evato-bone); font-weight: 600; }
     .map-sites a { color: var(--color-evato-amber-bright); text-decoration: underline; }
+    @media (scripting: enabled) {
+      .map-slot { min-height: 600px; }
+    }
     .map-note {
       font-size: 0.85rem;
       color: var(--color-evato-bone-muted);

@@ -28,7 +28,8 @@ const NAV: { id: NonNullable<Props['active']>; label: string; href: string }[] =
   { id: 'about',    label: 'À propos',        href: '/about/' },
 ];
 ---
-<BaseLayout title={title} description={description}>
+{/* Crimson Text 400 : texte courant de toutes les pages du codex (L56, cf. BaseLayout). */}
+<BaseLayout title={title} description={description} preloadFonts={['crimson-text-latin-400-normal.woff2']}>
   <!--
     Couche atmosphère : image hero T-Rex fixe en arrière-plan (blur + opacity
     légère) pour donner du souffle visuel aux pages internes. Le voile dark

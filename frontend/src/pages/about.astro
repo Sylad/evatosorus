@@ -23,7 +23,7 @@ import { imageSize } from '../lib/image-size.mjs';
     </header>
 
     <figure class="about-hero">
-      <video data-pausable autoplay loop muted playsinline preload="auto" poster="/hero-trex.jpg">
+      <video data-pausable autoplay loop muted playsinline preload="auto" poster="/hero-trex.jpg" width="1280" height="960">
         <source src="/hero-trex-3.mp4" type="video/mp4" />
         <img src="/hero-trex.jpg" alt="" {...imageSize('/hero-trex.jpg')} loading="eager" />
       </video>
@@ -261,7 +261,10 @@ import { imageSize } from '../lib/image-size.mjs';
 
   <style>
     .about {
-      max-width: 70ch;
+      /* 36em = les 70ch d'origine en Crimson Text (chiffre de 0,514 em) ; en ch, la colonne
+         changeait de largeur quand la police arrivait, et la vidéo du hero (aspect-ratio)
+         de hauteur avec elle : tout le texte sautait (L56, D-53). */
+      max-width: 36em;
       /* L11 (B1, WCAG 1.4.3) : la colonne se lit sur l'image de fond fixe ; ses zones
          claires (rayons de la jungle) tombaient à 2,4:1 sous les liens ambre et 3,7:1 sous
          le corps. Voile sombre sous la colonne, débordant de la gouttière pour que le texte
@@ -283,6 +286,8 @@ import { imageSize } from '../lib/image-size.mjs';
     @media (max-width: 640px) {
       .about::before { inset: -0.75rem -0.9rem; }
     }
+    /* Place de la vidéo réservée par aspect-ratio (et width/height natifs sur la balise,
+       1280×960, recadrée en cover) : rien ne bouge quand elle charge (L56). */
     .about-hero {
       margin: 2rem 0 2.5rem;
       border-radius: 6px;
