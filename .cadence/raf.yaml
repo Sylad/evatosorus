@@ -636,6 +636,11 @@ lots:
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (04-12, lead) : 5c69bd1 retire seulement porte.testReplay (refusé par cadence 3.0), porte verte au sha 5c69bd1 ; revue du code : tmp/lead/eva-L57-claude.md", commit: 5c69bd196607597a85119fbf1535c948b0f81ac7 }
     finished: 2026-12-04
+  - id: L58
+    title: "ESLint de cadence analyse : ignorer les dossiers générés .astro (frontend/src/.astro, frontend/.astro) — vécu 04-12 : un src/.astro du 30-11, ignoré par git, faisait monter la base de 8 mesures sur Big-Blue seulement"
+    status: todo
+    estimate: 1
+    created: 2026-12-04
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
