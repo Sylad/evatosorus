@@ -69,3 +69,6 @@
   `toPublic` rend `{ lot, sortKey }`, ce qui supprime `strip`.
 - `format-count.mjs` : espaces U+202F / U+00A0 écrites en échappements (`NNBSP`, `NBSP`), `kiloDigits` partagé.
 - Cliquet : ESLint 138 → 108 messages ; base pas réécrite (`--ecrire` reste au lead).
+- Porte (L57, 04-12) : `porte.testReplay` déclaré (`scripts/avec-node.sh node --test {files}`, depuis la racine).
+  Les e2e Playwright tombent par intermittence sous la charge de la machine, lot ou pas (base 216bb88 :
+  4, 2, 0 et 2 rouges sur 4 suites lancées deux par deux) ; la porte rejoue seuls les fichiers rouges.
