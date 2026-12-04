@@ -25,11 +25,6 @@ porte:
   # L37 (25-10) : cadence joue maintenant `build` AVANT `test`, ligne de base comprise (cadence L333) — le build
   # n'est plus répété ici ; les tests qui lisent frontend/dist le trouvent construit par la porte `build`.
   test: 'cd frontend && ../scripts/avec-node.sh npm run test:scripts'
-  # L57 (04-12) : sous la charge de la machine (sessions parallèles, load ~10), des e2e Playwright tombent par
-  # intermittence (carte R8/R8 bis, vidéos R1–R4, reflow, titres, barre latérale), avec ou sans le lot :
-  # mesuré sur 216bb88, 2 suites en parallèle → 4, 2, 0, 2 rouges. La porte rejoue seuls les fichiers rouges
-  # (un vrai défaut retombe seul) ; lancé depuis la racine, chemins relatifs ou absolus (vérifié).
-  testReplay: 'scripts/avec-node.sh node --test {files}'
   build: 'cd frontend && ../scripts/avec-node.sh npx astro build'
 
 # Documentation qui suit le code (cadence docs.sync, L307 de cadence, 24-10) : raf check et la revue signalent un lot dont le code laisse sa doc en retard ; docs.articles = étude de cas du projet dans claude-code-codex (le bibliothécaire propose un lot là-bas).
