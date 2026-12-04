@@ -4,10 +4,13 @@
 // « 1511 ». On la remplace par U+00A0, présente dans ces polices.
 
 const FR = new Intl.NumberFormat('fr-FR');
+/** Espace fine insécable U+202F (Intl) et espace insécable U+00A0 (polices du site), écrites en échappements. */
+const NNBSP = /\u202f/g;
+const NBSP = '\u00a0';
 
 /** @param {number} n */
 export function formatCount(n) {
-  return FR.format(n).replace(/ /g, ' ');
+  return FR.format(n).replace(NNBSP, NBSP);
 }
 
 /**
@@ -17,7 +20,7 @@ export function formatCount(n) {
  * @param {number} end
  */
 export function formatRange(start, end) {
-  return `${formatCount(start)} – ${formatCount(end)}`;
+  return `${formatCount(start)}${NBSP}–${NBSP}${formatCount(end)}`;
 }
 
 /**
@@ -27,8 +30,11 @@ export function formatRange(start, end) {
  * @param {number} [maximumFractionDigits] 3 par défaut (valeur de Intl), 1 pour les masses
  */
 export function formatDecimal(n, maximumFractionDigits = 3) {
-  return new Intl.NumberFormat('fr-FR', { maximumFractionDigits }).format(n).replace(/ /g, ' ');
+  return new Intl.NumberFormat('fr-FR', { maximumFractionDigits }).format(n).replace(NNBSP, NBSP);
 }
+
+/** Décimales d'une masse en kilogrammes : une sous 10 kg (« 0,5 kg »), aucune au-delà. @param {number} kg */
+const kiloDigits = (kg) => (kg < 10 ? 1 : 0);
 
 /**
  * Masse courte (L22) : kilogrammes sous la tonne (« 15 kg », « 0,5 kg »), tonnes au-delà
@@ -36,8 +42,8 @@ export function formatDecimal(n, maximumFractionDigits = 3) {
  * @param {number} kg
  */
 export function formatMass(kg) {
-  if (Math.round(kg) < 1000) return `${formatDecimal(kg, kg < 10 ? 1 : 0)} kg`;
-  return `${formatDecimal(kg / 1000, 1)} t`;
+  if (Math.round(kg) < 1000) return `${formatDecimal(kg, kiloDigits(kg))}${NBSP}kg`;
+  return `${formatDecimal(kg / 1000, 1)}${NBSP}t`;
 }
 
 /**
@@ -48,8 +54,8 @@ export function formatMass(kg) {
 export function formatMassLong(kg) {
   const small = Math.round(kg) < 1000;
   const n = small ? kg : kg / 1000;
-  const shown = formatDecimal(n, small ? (kg < 10 ? 1 : 0) : 1);
-  const value = Number(shown.replace(/ /g, '').replace(',', '.'));
+  const shown = formatDecimal(n, small ? kiloDigits(kg) : 1);
+  const value = Number(shown.replaceAll(NBSP, '').replace(',', '.'));
   return `${shown} ${small ? 'kilogramme' : 'tonne'}${value >= 2 ? 's' : ''}`;
 }
 

@@ -55,3 +55,17 @@
   vignette `rgba(26,18,10,.7)` → 6:1 au pire pixel. La vignette allumée garde bordure, halo et nom ambre.
 - `SpeciesCard.astro` sert les fiches des périodes (`/periodes/<id>/`, silhouettes comprises) ; le codex a ses
   propres cartes (`CodexBrowser.tsx` + `codex-browser.css`).
+
+## Passe qualité de décembre — L57 (D-31)
+- Aucun écran changé : refonte sans changement de comportement, vérifiée par le HTML de dist identique
+  (1536 pages + JSON, une fois neutralisés les hashes d'assets et les identifiants SVG aléatoires du crâne)
+  et les 270 tests de `npm run test:scripts`.
+- `CodexBrowser.tsx` découpé : `filterSpecies`, hooks `useColumns` / `useAnnouncement`, composants
+  `EmptyState`, `FilterFieldsets`, `Pagination`, `VirtualGrid` ; textes d'état vide et d'annonce dans
+  `emptyMessageFor` / `announcementFor`. L'annonce dépend de `[filtered, state]` (mêmes déclenchements que
+  `filtered` seul) : plus de directive `eslint-disable` sur une règle react-hooks que la config ne charge pas.
+  `{formatRange(startNum, endNum)}` reste écrit tel quel : `scripts/format-count.test.mjs` lit la source.
+- `plan-public.ts` : `titleProblem` (règles dans l'ordre), `isPublishable`, `rawPublicTitle`, `taskCounts` ;
+  `toPublic` rend `{ lot, sortKey }`, ce qui supprime `strip`.
+- `format-count.mjs` : espaces U+202F / U+00A0 écrites en échappements (`NNBSP`, `NBSP`), `kiloDigits` partagé.
+- Cliquet : ESLint 138 → 108 messages ; base pas réécrite (`--ecrire` reste au lead).

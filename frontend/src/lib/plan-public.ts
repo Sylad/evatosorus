@@ -61,18 +61,22 @@ const isDenied = (title: unknown) => DENY.some((re) => re.test(fold(String(title
 const PROCESS = [/^revue\b/, /^audit\b/, /^campagne\b/];
 const isProcessLot = (title: unknown) => PROCESS.some((re) => re.test(fold(String(title ?? '')).trim()));
 
+/** Ce qui rend un titre public non conforme, dans l'ordre des règles ; null s'il est conforme. */
+function titleProblem(t: string): string | null {
+  if (!t) return 'vide';
+  if (t.length > PUBLIC_TITLE_MAX) return `${t.length} caractères (> ${PUBLIC_TITLE_MAX})`;
+  if (t.includes('/')) return 'contient « / »';
+  if (/\.ya?ml\b/i.test(t)) return 'cite un fichier';
+  if (/localstorage/i.test(t)) return 'nom de technique';
+  if (/\bL\d+\b/.test(t)) return 'cite un identifiant de lot';
+  if (isDenied(t)) return 'liste noire sécurité';
+  return null;
+}
+
 /** Titre montré au visiteur ; non conforme → erreur (le build échoue). */
 export function checkPublicTitle(title: unknown, where: string): string {
   const t = String(title ?? '').trim();
-  const why =
-    !t ? 'vide'
-      : t.length > PUBLIC_TITLE_MAX ? `${t.length} caractères (> ${PUBLIC_TITLE_MAX})`
-        : t.includes('/') ? 'contient « / »'
-          : /\.ya?ml\b/i.test(t) ? 'cite un fichier'
-            : /localstorage/i.test(t) ? 'nom de technique'
-              : /\bL\d+\b/.test(t) ? 'cite un identifiant de lot'
-                : isDenied(t) ? 'liste noire sécurité'
-                  : null;
+  const why = titleProblem(t);
   if (why) throw new Error(`titre public de ${where} non conforme (${why}) : « ${t} »`);
   return t;
 }
@@ -87,41 +91,58 @@ export function newsTitlesByLot(entries: readonly { title?: unknown; lots?: unkn
   return m;
 }
 
-function toPublic(raw: unknown, newsTitles: ReadonlyMap<string, string | undefined>): (PublicLot & { sortKey: string }) | null {
-  if (typeof raw !== 'object' || raw === null) return null;
-  const r = raw as Record<string, unknown>;
-  if (r.visible !== true || typeof r.id !== 'string') return null;
-  if (typeof r.status !== 'string' || !STATUSES.has(r.status)) return null;
-  if (isDenied(r.title)) return null;
-  let title: unknown = r.public;
-  if (title == null && !isProcessLot(r.title)) title = newsTitles.get(r.id);
-  if (title == null) return null;
-  const lot: PublicLot & { sortKey: string } = {
-    id: r.id,
-    title: checkPublicTitle(title, r.id),
-    status: r.status as PublicStatus,
-    sortKey: day(r.finished) ?? day(r.started) ?? day(r.created) ?? '',
-  };
-  if (lot.status === 'done' && day(r.finished)) lot.finished = day(r.finished);
-  if (Array.isArray(r.tasks)) {
-    const states = r.tasks
-      .filter((t) => typeof t === 'object' && t !== null && !isDenied((t as Record<string, unknown>).title))
-      .map((t) => (t as Record<string, unknown>).status)
-      .filter((s) => s !== 'dropped');
-    if (states.length) lot.tasks = { done: states.filter((s) => s === 'done').length, total: states.length };
-  }
-  return lot;
+/** Un lot du plan et sa date de tri (livraison, sinon début, sinon création). */
+interface Sorted {
+  lot: PublicLot;
+  sortKey: string;
 }
 
-const strip = ({ sortKey: _sortKey, ...lot }: PublicLot & { sortKey: string }): PublicLot => lot;
+type Raw = Record<string, unknown>;
+
+/** Lot visible, identifié, d'un état publié et hors liste noire. */
+function isPublishable(r: Raw): r is Raw & { id: string; status: PublicStatus } {
+  return r.visible === true && typeof r.id === 'string'
+    && typeof r.status === 'string' && STATUSES.has(r.status)
+    && !isDenied(r.title);
+}
+
+/** `public:` du lot, sinon le titre de sa Nouveauté (jamais pour un lot de processus). */
+function rawPublicTitle(r: Raw & { id: string }, newsTitles: ReadonlyMap<string, string | undefined>): unknown {
+  if (r.public != null || isProcessLot(r.title)) return r.public;
+  return newsTitles.get(r.id);
+}
+
+/** Sous-tâches non abandonnées (et hors liste noire) : faites sur total ; rien sans sous-tâche. */
+function taskCounts(tasks: unknown): PublicLot['tasks'] {
+  if (!Array.isArray(tasks)) return undefined;
+  const states = tasks
+    .filter((t): t is Raw => typeof t === 'object' && t !== null && !isDenied((t as Raw).title))
+    .map((t) => t.status)
+    .filter((s) => s !== 'dropped');
+  return states.length ? { done: states.filter((s) => s === 'done').length, total: states.length } : undefined;
+}
+
+function toPublic(raw: unknown, newsTitles: ReadonlyMap<string, string | undefined>): Sorted | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const r = raw as Raw;
+  if (!isPublishable(r)) return null;
+  const title = rawPublicTitle(r, newsTitles);
+  if (title == null) return null;
+  const lot: PublicLot = { id: r.id, title: checkPublicTitle(title, r.id), status: r.status };
+  const finished = day(r.finished);
+  if (lot.status === 'done' && finished) lot.finished = finished;
+  const tasks = taskCounts(r.tasks);
+  if (tasks) lot.tasks = tasks;
+  return { lot, sortKey: finished ?? day(r.started) ?? day(r.created) ?? '' };
+}
 
 /**
  * Revue UX L28 : deux lots d'un même groupe au même titre public (une Nouveauté qui en
  * raconte deux) ne font qu'une ligne — la première de la liste reçue (la plus récente
  * pour les livrés), étapes additionnées, les autres identifiants en `also`.
  */
-function mergeSameTitle(group: (PublicLot & { sortKey: string })[]): (PublicLot & { sortKey: string })[] {
-  const byTitle = new Map<string, PublicLot & { sortKey: string }>();
+function mergeSameTitle(group: PublicLot[]): PublicLot[] {
+  const byTitle = new Map<string, PublicLot>();
   for (const l of group) {
     const kept = byTitle.get(l.title);
     if (!kept) {
@@ -143,18 +164,18 @@ export function publicPlan(
 ): PublicPlan {
   const rawLots = typeof plan === 'object' && plan !== null ? (plan as { lots?: unknown }).lots : null;
   const lots = (Array.isArray(rawLots) ? rawLots : []).map((l) => toPublic(l, newsTitles)).filter((l) => l !== null);
-  const doing = mergeSameTitle(lots.filter((l) => l.status === 'doing'));
-  const todo = mergeSameTitle(lots.filter((l) => l.status === 'todo'));
+  const inStatus = (status: PublicStatus) => lots.filter(({ lot }) => lot.status === status);
+  const doing = mergeSameTitle(inStatus('doing').map(({ lot }) => lot));
+  const todo = mergeSameTitle(inStatus('todo').map(({ lot }) => lot));
   // Tri stable : à date égale, le lot le plus loin dans le plan (le plus récent) d'abord.
-  const done = mergeSameTitle(lots
+  const done = mergeSameTitle(inStatus('done')
     .map((l, i) => ({ l, i }))
-    .filter(({ l }) => l.status === 'done')
     .sort((a, b) => b.l.sortKey.localeCompare(a.l.sortKey) || b.i - a.i)
-    .map(({ l }) => l));
+    .map(({ l }) => l.lot));
   return {
-    doing: doing.map(strip),
-    todo: todo.map(strip),
-    done: done.slice(0, RECENT_DONE).map(strip),
+    doing,
+    todo,
+    done: done.slice(0, RECENT_DONE),
     counts: { doing: doing.length, todo: todo.length, done: done.length },
   };
 }
