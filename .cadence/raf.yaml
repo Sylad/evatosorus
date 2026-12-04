@@ -629,9 +629,10 @@ lots:
     finished: 2026-12-02
   - id: L57
     title: "Passe qualité de décembre 2026 (D-31 du registre parent) : lancer cadence analyse, prendre les 2 ou 3 fichiers qui portent le plus de messages (complexité, doublons, code mort, longueur, bonnes pratiques), les nettoyer sans changer le comportement (tests verts avant et après), puis abaisser la base du cliquet (cadence analyse --ecrire) pour figer le gain. Mesure : le total du projet dans qualite/releve.csv baisse en S50 par rapport à S49, aucune règle ne remonte"
-    status: todo
+    status: doing
     estimate: 0.5
     created: 2026-12-04
+    started: 2026-12-04
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
