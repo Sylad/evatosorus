@@ -631,6 +631,7 @@ lots:
     title: "Passe qualité de décembre 2026 (D-31 du registre parent) : lancer cadence analyse, prendre les 2 ou 3 fichiers qui portent le plus de messages (complexité, doublons, code mort, longueur, bonnes pratiques), les nettoyer sans changer le comportement (tests verts avant et après), puis abaisser la base du cliquet (cadence analyse --ecrire) pour figer le gain. Mesure : le total du projet dans qualite/releve.csv baisse en S50 par rapport à S49, aucune règle ne remonte"
     status: done
     estimate: 0.5
+    delivered: { date: 2026-12-04, sha: 959a7c01f989c8248eaa9b9da1502defad5871e7 }
     created: 2026-12-04
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (04-12, lead) : 5c69bd1 retire seulement porte.testReplay (refusé par cadence 3.0), porte verte au sha 5c69bd1 ; revue du code : tmp/lead/eva-L57-claude.md", commit: 5c69bd196607597a85119fbf1535c948b0f81ac7 }
