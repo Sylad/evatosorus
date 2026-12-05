@@ -69,3 +69,11 @@
   `toPublic` rend `{ lot, sortKey }`, ce qui supprime `strip`.
 - `format-count.mjs` : espaces U+202F / U+00A0 écrites en échappements (`NNBSP`, `NBSP`), `kiloDigits` partagé.
 - Cliquet : ESLint 138 → 108 messages ; base pas réécrite (`--ecrire` reste au lead).
+
+## Mesure ESLint de `cadence analyse` : hors fichiers ignorés par git — L58
+- Décision L58 : `frontend/eslint.config.mjs` ignore `**/.astro/**` (src/.astro, frontend/.astro) et, lu au
+  chargement, tout ce que git ignore sans le suivre (`/usr/bin/git ls-files --others --ignored --exclude-standard
+  --directory`, chemins relatifs au dossier courant). Sans git, les motifs écrits restent. Un fichier suivi reste mesuré.
+- git et bash par chemin absolu (`sonarjs/no-os-command-from-path` gelée à 4, ne pas la faire monter).
+- Test : `scripts/eslint-ignores.test.mjs` joue la commande `analyse: eslint` de cadence.yaml avant/après des sondes
+  fautives (src/.astro, .astro, dossier à `.gitignore` propre) : mesure inchangée ; un témoin non ignoré la fait monter.
