@@ -639,6 +639,7 @@ lots:
   - id: L58
     title: "ESLint de cadence analyse : ignorer les dossiers générés .astro (frontend/src/.astro, frontend/.astro) — vécu 04-12 : un src/.astro du 30-11, ignoré par git, faisait monter la base de 8 mesures sur Big-Blue seulement"
     status: doing
+    config: true
     estimate: 1
     created: 2026-12-04
     started: 2026-12-05
