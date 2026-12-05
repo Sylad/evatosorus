@@ -638,11 +638,13 @@ lots:
     finished: 2026-12-04
   - id: L58
     title: "ESLint de cadence analyse : ignorer les dossiers générés .astro (frontend/src/.astro, frontend/.astro) — vécu 04-12 : un src/.astro du 30-11, ignoré par git, faisait monter la base de 8 mesures sur Big-Blue seulement"
-    status: doing
+    status: done
     config: true
     estimate: 1
     created: 2026-12-04
     started: 2026-12-05
+    review: { date: 2026-12-05, verdict: "conforme (lead) : exclusions eslint (**/.astro/** + chemins ignorés par git, repli sans git), test avec témoin non ignoré qui fait monter la mesure ; analyse --contre : rien n'empire (108) ; lot déclaré config: true", commit: 5e93633ebb24d334eda49410a7c7f8294c85a4f7 }
+    finished: 2026-12-05
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
