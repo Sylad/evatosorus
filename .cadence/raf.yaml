@@ -648,12 +648,15 @@ lots:
     finished: 2026-12-05
   - id: L59
     title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 3 hautes, npm audit 1 critique 2 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
-    status: todo
+    status: done
     estimate: 0.5
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : ouvrir un lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », et comparer les 3 alertes Dependabot (non lues ici, gh absent) à docs/technos/2026-12-failles.md ? Recommandation : oui aux deux, sans overrides d'ici là. " }
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », accordé d'office, n'est pas encore au plan (raf interdit dans ce run) ; et l'état des 3 alertes côté GitHub reste à relire avec gh après livraison. Recommandation : ouvrir le lot, fermer #10 comme risque toléré avec renvoi au relevé." }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto 0c83dedbb56956cc9b3d7eee6777dc07770a1a4f (.cadence/revues/evatosorus-L59.md), reporté sur main b534cce", commit: b534cced9ec6d182fa7fa01ce9b1aa306afa04ec, time: "10:56", instant: "2026-12-30T09:56:40.712Z" }
+    started: 2026-12-30
+    finished: 2026-12-30
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
