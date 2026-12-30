@@ -13,10 +13,20 @@ Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → s
 | eslint-plugin-sonarjs | 4.2.2 | 4.2.3 | direct (plancher `^4.2.3`) | moderate, hérité de minimatch |
 
 `npm audit fix` sans `--force` s'arrête en ERESOLVE : il veut `@astrojs/mdx` 8.2.1, qui exige
-astro ≥ 7.5.0, alors qu'astro est épinglé en 7.4.12. Commande jouée à la place, dans les plages déjà déclarées :
-`npm update cross-spawn minimatch eslint-plugin-sonarjs --package-lock-only`, puis `npm ci`.
+astro ≥ 7.5.0, alors qu'astro est épinglé en 7.4.12. Joué à la place, depuis `frontend/` :
 
-## Justifié : domutils et css-select (high), css-what, svgo, astro, @astrojs/mdx (moderate, par héritage)
+1. plancher `eslint-plugin-sonarjs` relevé à `^4.2.3` dans `package.json` ;
+2. `npm update cross-spawn minimatch eslint-plugin-sonarjs --package-lock-only` ;
+3. `npm ci`.
+
+Effet sur `cadence analyse` : ESLint passe de 108 à 99 violations sans changement du code du site. Les 9 en moins
+sont les `sonarjs/pseudo-random` de `DustField.tsx`, que la version 4.2.3 ne signale plus. La base
+`.cadence/analyse/eslint.json` reste à 108 : la figer (`--ecrire`) revient au lead.
+
+## Justifié : la chaîne astro → svgo
+
+- **Avis propres** : domutils (6, dont 2 high) et css-what (3, moderate).
+- **Par héritage** : css-select (high, de domutils et css-what), puis svgo, astro et @astrojs/mdx (moderate).
 
 Dépendances de production au sens de npm, mais **jamais chargées par notre build** :
 
