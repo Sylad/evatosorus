@@ -1,8 +1,24 @@
 # Failles npm — relevé du 30 décembre 2026 (L59)
 
-Relevé : `npm audit` = 9 vulnérabilités (1 critical, 2 high, 6 moderate) ; Dependabot = 3 hautes
-(d'après le plan : les alertes elles-mêmes n'ont pas été lues, `gh` est absent de la machine).
-Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → svgo`, justifiée ci-dessous.
+Relevé : `npm audit` = 9 vulnérabilités (1 critical, 2 high, 6 moderate) ; Dependabot = 3 alertes hautes,
+rapprochées une par une ci-dessous.
+Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → svgo`, justifiée plus bas.
+
+## Alertes Dependabot hautes
+
+| Alerte | Paquet | Avis | Corrigée en | Verrouillé | État |
+|---|---|---|---|---|---|
+| #10 | domutils | GHSA-67qx-9g9r-35qr | 4.1.0 | 3.2.2 | justifiée |
+| #5 | cross-spawn | GHSA-w3gc-668g-rf8f | 7.1.1 | 7.1.2 | corrigée |
+| #3 | cross-spawn | GHSA-m6qr-m48x-3xhh | 7.1.0 | 7.1.2 | corrigée |
+
+Source : alertes lues le 30-12 par la revue du lot (`.cadence/revues/evatosorus-L59.md`), avec
+`gh api repos/Sylad/evatosorus/dependabot/alerts` filtré sur la gravité `high`. Le poste du run n'a pas `gh` :
+les alertes n'y ont pas été relues. Les trois avis sont en revanche retrouvés dans `npm audit --json`, et la colonne
+« Verrouillé » vient de `frontend/package-lock.json` (`npm ls --package-lock-only domutils cross-spawn`).
+« Justifiée » renvoie à la section « Justifié : la chaîne astro → svgo ». `npm audit` compte un second avis high
+sur domutils, GHSA-42h4-gpjh-8xhf (même plage, même justification) ; sa gravité côté Dependabot n'est pas connue ici.
+`scripts/failles-npm.test.mjs` recalcule les deux dernières colonnes depuis le lockfile et échoue si ce tableau s'en écarte.
 
 ## Corrigé (outillage de développement seulement)
 

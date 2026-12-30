@@ -40,3 +40,34 @@ test('svgo n’est pas activé dans astro.config.mjs (justification de domutils 
   assert.equal(astroConfig.experimental?.svgOptimizer, undefined,
     'svgo traiterait des SVG au build : revoir docs/technos/2026-12-failles.md');
 });
+
+// Revue L59 du 2026-12-30, défaut 1 : qui ouvre le relevé doit y trouver chacune des 3 alertes Dependabot
+// hautes, rapprochée de son GHSA, de la version verrouillée et de la version corrigée.
+// Source des données : sortie de `gh api repos/Sylad/evatosorus/dependabot/alerts` relevée par cette revue
+// (.cadence/revues/evatosorus-L59.md, « sortie observée » du défaut 1). Non relue par le run : gh y est absent.
+// [numéro de l'alerte, paquet, GHSA, première version corrigée]
+const ALERTES_HAUTES = [
+  [10, 'domutils', 'GHSA-67qx-9g9r-35qr', [4, 1, 0]],
+  [5, 'cross-spawn', 'GHSA-w3gc-668g-rf8f', [7, 1, 1]],
+  [3, 'cross-spawn', 'GHSA-m6qr-m48x-3xhh', [7, 1, 0]],
+];
+
+// Les lignes du tableau « Alertes Dependabot hautes » du relevé, cellule par cellule (colonnes fixes).
+function lignesDesAlertes() {
+  const doc = readFileSync(new URL('../docs/technos/2026-12-failles.md', import.meta.url), 'utf8');
+  const section = doc.split(/^## /m).find((s) => s.startsWith('Alertes Dependabot hautes')) ?? '';
+  return section.split('\n')
+    .filter((ligne) => ligne.startsWith('| #'))
+    .map((ligne) => ligne.split('|').slice(1, -1).map((cellule) => cellule.trim()));
+}
+
+test('le relevé rapproche chaque alerte Dependabot haute de son GHSA, du lockfile et de la version corrigée', () => {
+  const attendu = ALERTES_HAUTES.map(([numero, nom, ghsa, corrigee]) => {
+    const copies = versions(nom);
+    assert.ok(copies.length > 0, `${nom} n'est plus dans le lockfile : alerte #${numero} à revoir`);
+    const ouverte = copies.some(({ nombres }) => avant(nombres, corrigee));
+    return [`#${numero}`, nom, ghsa, corrigee.join('.'), copies.map(({ version }) => version).join(', '),
+      ouverte ? 'justifiée' : 'corrigée'];
+  });
+  assert.deepEqual(lignesDesAlertes(), attendu);
+});
