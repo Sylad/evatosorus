@@ -646,6 +646,11 @@ lots:
     started: 2026-12-05
     review: { date: 2026-12-05, verdict: "conforme (lead) : exclusions eslint (**/.astro/** + chemins ignorés par git, repli sans git), test avec témoin non ignoré qui fait monter la mesure ; analyse --contre : rien n'empire (108) ; lot déclaré config: true", commit: 5e93633ebb24d334eda49410a7c7f8294c85a4f7 }
     finished: 2026-12-05
+  - id: L59
+    title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 3 hautes, npm audit 1 critique 2 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
+    status: todo
+    estimate: 0.5
+    created: 2026-12-30
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
