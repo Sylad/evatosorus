@@ -6,18 +6,24 @@ Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → s
 
 ## Alertes Dependabot hautes
 
-| Alerte | Paquet | Avis | Corrigée en | Verrouillé | État |
+| Alerte | Paquet | Avis | Corrigée en | Verrouillé | État au lockfile |
 |---|---|---|---|---|---|
 | #10 | domutils | GHSA-67qx-9g9r-35qr | 4.1.0 | 3.2.2 | justifiée |
 | #5 | cross-spawn | GHSA-w3gc-668g-rf8f | 7.1.1 | 7.1.2 | corrigée |
 | #3 | cross-spawn | GHSA-m6qr-m48x-3xhh | 7.1.0 | 7.1.2 | corrigée |
 
-Source : alertes lues le 30-12 par la revue du lot (`.cadence/revues/evatosorus-L59.md`), avec
-`gh api repos/Sylad/evatosorus/dependabot/alerts` filtré sur la gravité `high`. Le poste du run n'a pas `gh` :
-les alertes n'y ont pas été relues. Les trois avis sont en revanche retrouvés dans `npm audit --json`, et la colonne
-« Verrouillé » vient de `frontend/package-lock.json` (`npm ls --package-lock-only domutils cross-spawn`).
+Source : alertes lues le 30-12 par la revue du lot, avec `gh api repos/Sylad/evatosorus/dependabot/alerts`
+filtré sur la gravité `high`. Cette revue est hors du dépôt, au registre du lead
+(`.cadence/revues/evatosorus-L59.md` du dossier parent des projets). Le poste du run n'a pas `gh` : les alertes
+n'y ont pas été relues, et leur état côté GitHub (ouverte, fermée) n'est pas connu ici. La dernière colonne
+dit donc l'état du lockfile, pas celui de Dependabot.
+
+Rapproché de `npm audit --json` : GHSA-67qx-9g9r-35qr y figure encore (domutils `>=2.8.0 <=4.0.2`) ; les deux
+avis de cross-spawn y figuraient avant le lot (`>=7.0.0 <7.1.1` et `>=7.0.4 <7.1.0`, lockfile de d3807eba) et n'y
+figurent plus. La colonne « Verrouillé » vient de `frontend/package-lock.json` : depuis `frontend/`,
+`npm ls --package-lock-only domutils cross-spawn`.
 « Justifiée » renvoie à la section « Justifié : la chaîne astro → svgo ». `npm audit` compte un second avis high
-sur domutils, GHSA-42h4-gpjh-8xhf (même plage, même justification) ; sa gravité côté Dependabot n'est pas connue ici.
+sur domutils, GHSA-42h4-gpjh-8xhf (même version corrigée, même justification) ; sa gravité côté Dependabot n'est pas connue ici.
 `scripts/failles-npm.test.mjs` recalcule les deux dernières colonnes depuis le lockfile et échoue si ce tableau s'en écarte.
 
 ## Corrigé (outillage de développement seulement)

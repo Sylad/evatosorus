@@ -80,10 +80,12 @@
 
 ## Failles npm, relevé du 30-12 — L59 (D-32)
 - Aucun écran changé. Relevé : `docs/technos/2026-12-failles.md` ; garde : `scripts/failles-npm.test.mjs`.
-- Corrigé dans les plages déclarées (cross-spawn 7.1.2, minimatch 11.0.31, eslint-plugin-sonarjs ^4.2.3) ; la chaîne
+- Corrigé sans majeure (cross-spawn 7.1.2, minimatch 11.0.31 ; plancher eslint-plugin-sonarjs relevé à ^4.2.3) ; la chaîne
   astro → svgo (domutils, css-what, css-select) est justifiée : svgo n'est chargé que par `experimental.svgOptimizer`,
   non réglé. Pas d'`overrides`, pas de `npm audit fix --force` (reviendrait à astro 5).
 - Décision L59 (revue) : chaque alerte Dependabot haute a sa ligne dans le relevé (numéro, paquet, GHSA, version
-  corrigée, version verrouillée, état). Le test recalcule version verrouillée et état depuis le lockfile.
-- Environnement : `gh` absent du poste des runs ; les alertes viennent de la lecture de la revue, source citée.
+  corrigée, version verrouillée, état au lockfile). Le test recalcule version verrouillée et état depuis le
+  lockfile, tableau entier (en-tête compris) ; une copie touchée n'est « justifiée » que pour un paquet de `JUSTIFIES`.
+- Environnement : `gh` absent du poste des runs ; les alertes viennent de la lecture de la revue (hors dépôt,
+  registre du lead), source citée ; leur état côté GitHub n'est pas relu.
   Après un lot de dépendances, `npm ci` avant la suite (node_modules d'une copie peut rester à l'ancienne version).
