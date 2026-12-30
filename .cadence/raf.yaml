@@ -653,6 +653,7 @@ lots:
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : ouvrir un lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », et comparer les 3 alertes Dependabot (non lues ici, gh absent) à docs/technos/2026-12-failles.md ? Recommandation : oui aux deux, sans overrides d'ici là. " }
+      - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », accordé d'office, n'est pas encore au plan (raf interdit dans ce run) ; et l'état des 3 alertes côté GitHub reste à relire avec gh après livraison. Recommandation : ouvrir le lot, fermer #10 comme risque toléré avec renvoi au relevé." }
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
