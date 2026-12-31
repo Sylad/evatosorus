@@ -562,8 +562,10 @@ lots:
     delivered: { date: 2026-11-17, sha: b63121a29eea5ac931c26ad815c23888863f7e69 }
     created: 2026-11-16
     started: 2026-11-17
-    review: { date: 2026-11-17, verdict: "conforme : 0 bloquant ; aucune majeure directe ; 194/194 tests sans saut, Chromium réellement lancé ; non vérifié : build Cloudflare Pages", commit: 9066661c3205402562ac9a2c1b6bf265143c4d87 }
+    review: { date: 2026-12-31, verdict: "conforme : contrôle mécanique f1ad155b2de7287f167d15096480e627c56ccd6f (.cadence/revues/evatosorus-L50.md), reporté sur main 150c405", commit: 150c405b7165e606344d1031ec5fc5ec025f79ca, time: "13:59", instant: "2026-12-31T12:59:16.442Z" }
     finished: 2026-11-17
+    prior_reviews:
+      - { date: 2026-11-17, verdict: "conforme : 0 bloquant ; aucune majeure directe ; 194/194 tests sans saut, Chromium réellement lancé ; non vérifié : build Cloudflare Pages", commit: 9066661c3205402562ac9a2c1b6bf265143c4d87 }
   - id: L51
     title: "Astro 6 → 7 (avec @astrojs/mdx 8 et @astrojs/react 7) : seule voie pour fermer les 4 failles restantes ; retirer @cloudflare/workers-types inutilisé — proposé par L50 le 17-11"
     status: done
@@ -658,6 +660,12 @@ lots:
     review: { date: 2026-12-30, verdict: "conforme : revue auto 0c83dedbb56956cc9b3d7eee6777dc07770a1a4f (.cadence/revues/evatosorus-L59.md), reporté sur main b534cce", commit: b534cced9ec6d182fa7fa01ce9b1aa306afa04ec, time: "10:56", instant: "2026-12-30T09:56:40.712Z" }
     started: 2026-12-30
     finished: 2026-12-30
+  - id: L60
+    title: "Mise à jour mensuelle des technos et dépendances (D-1 du registre parent) : versions mineures et correctifs, majeures proposées à part ; noter chaque régression trouvée et sa correction"
+    status: todo
+    estimate: 0.5
+    every: 30
+    created: 2026-12-31
 acknowledged:
   - { sha: b040a6b1146eebff81608b2a10fa71ba24d61fa2, subject: "chore: ignorer .playwright-mcp/ (artefacts du MCP Playwright, comme warhammer40k)", date: 2026-10-08, reason: "hygiène : artefacts du MCP Playwright ignorés, aucun lot" }
   - { sha: 18b70694dcbb22b308e3751c8c95aacf95880ad6, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
