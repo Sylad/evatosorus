@@ -3,12 +3,14 @@
 Relevé : `npm audit` = 9 vulnérabilités (1 critical, 2 high, 6 moderate) ; Dependabot = 3 alertes hautes,
 rapprochées une par une ci-dessous.
 Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → svgo`, justifiée plus bas.
+Mise à jour du 31 décembre 2026 : `domutils` est imposé en 4.1.2 (`overrides` de `frontend/package.json`), ce qui ferme ses deux avis
+hauts ; le site construit est identique avant et après. Les paragraphes qui suivent décrivent l'état du 30 décembre.
 
 ## Alertes Dependabot hautes
 
 | Alerte | Paquet | Avis | Corrigée en | Verrouillé | État au lockfile |
 |---|---|---|---|---|---|
-| #10 | domutils | GHSA-67qx-9g9r-35qr | 4.1.0 | 3.2.2 | justifiée |
+| #10 | domutils | GHSA-67qx-9g9r-35qr | 4.1.0 | 4.1.2 | corrigée |
 | #5 | cross-spawn | GHSA-w3gc-668g-rf8f | 7.1.1 | 7.1.2 | corrigée |
 | #3 | cross-spawn | GHSA-m6qr-m48x-3xhh | 7.1.0 | 7.1.2 | corrigée |
 
