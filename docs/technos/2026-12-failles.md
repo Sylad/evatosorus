@@ -4,7 +4,11 @@ Relevé : `npm audit` = 9 vulnérabilités (1 critical, 2 high, 6 moderate) ; De
 rapprochées une par une ci-dessous.
 Après : **6 (0 critical, 2 high, 4 moderate)**, une seule chaîne, `astro → svgo`, justifiée plus bas.
 Mise à jour du 31 décembre 2026 : `domutils` est imposé en 4.1.2 (`overrides` de `frontend/package.json`), ce qui ferme ses deux avis
-hauts ; le site construit est identique avant et après. Les paragraphes qui suivent décrivent l'état du 30 décembre.
+hauts : `npm audit` = **5 (0 critical, 0 high, 5 moderate)** ; le site construit est identique avant et après.
+Cet `overrides` sort de la plage de `css-select` 6 (`domutils ^3.2.2`) : domutils 4 n'exporte plus `isTag` ni `hasChildren`, et un appel
+à css-select sans `adapter` lève `TypeError: adapter.isTag is not a function`. Sans effet ici : seul svgo l'appelle, avec son propre
+adaptateur (`svgo/lib/xast.js`). À relire si un autre paquet se met à dépendre de css-select.
+Le tableau des alertes est à jour du 31 décembre ; les autres paragraphes décrivent l'état du 30.
 
 ## Alertes Dependabot hautes
 
@@ -57,7 +61,7 @@ Dépendances de production au sens de npm, mais **jamais chargées par notre bui
 - seul `astro/dist/assets/svg/svgo.js` importe svgo, à la demande, quand `experimental.svgOptimizer`
   est réglé ; `frontend/astro.config.mjs` ne le règle pas ;
 - vérifié : `astro build` passe avec `node_modules/svgo` retiré (1536 pages) ;
-- le site est statique : aucun de ces paquets n'est servi au visiteur, aucun ne lit une entrée extérieure.
+- le site est statique : aucun de ces paquets n'est servi au visiteur, aucun ne lit une entrée extérieure. (état du 30 décembre)
 
 `scripts/failles-npm.test.mjs` échoue si svgo est activé, ou si le lockfile redescend sous les versions corrigées.
 

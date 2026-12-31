@@ -2,7 +2,7 @@
 // 1. Le lockfile du dépôt ne redescend pas sous les versions corrigées : seuils des avis GitHub
 //    rendus par `npm audit --json` ce jour-là (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh et
 //    GHSA-w3gc-668g-rf8f pour cross-spawn ; GHSA-p9q2-3w37-w9wr pour minimatch).
-// 2. domutils et css-select (svgo ← astro) restent ouverts : aucune version compatible ne les corrige.
+// 2. css-select (svgo ← astro) reste ouvert : aucune version compatible ne le corrige. domutils est imposé en 4.1.2 depuis le 31-12 (overrides).
 //    Ils sont justifiés parce qu'Astro ne charge svgo que si `experimental.svgOptimizer` est réglé.
 //    Le jour où ce réglage arrive, la justification tombe : ce test le dit.
 import test from 'node:test';
