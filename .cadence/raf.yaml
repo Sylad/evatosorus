@@ -657,9 +657,11 @@ lots:
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : ouvrir un lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », et comparer les 3 alertes Dependabot (non lues ici, gh absent) à docs/technos/2026-12-failles.md ? Recommandation : oui aux deux, sans overrides d'ici là. " }
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le lot « domutils 4 / css-what 8 / css-select 7 dès que svgo les accepte », accordé d'office, n'est pas encore au plan (raf interdit dans ce run) ; et l'état des 3 alertes côté GitHub reste à relire avec gh après livraison. Recommandation : ouvrir le lot, fermer #10 comme risque toléré avec renvoi au relevé." }
-    review: { date: 2026-12-30, verdict: "conforme : revue auto 0c83dedbb56956cc9b3d7eee6777dc07770a1a4f (.cadence/revues/evatosorus-L59.md), reporté sur main b534cce", commit: b534cced9ec6d182fa7fa01ce9b1aa306afa04ec, time: "10:56", instant: "2026-12-30T09:56:40.712Z" }
+    review: { date: 2026-12-31, verdict: "conforme (cdb512b) : corrections tenues, 0 bloquant", commit: cdb512b2b31a7660b2509bda2ea00d7bac6d9e44, time: "15:17", instant: "2026-12-31T14:17:36.534Z" }
     started: 2026-12-30
     finished: 2026-12-30
+    prior_reviews:
+      - { date: 2026-12-30, verdict: "conforme : revue auto 0c83dedbb56956cc9b3d7eee6777dc07770a1a4f (.cadence/revues/evatosorus-L59.md), reporté sur main b534cce", commit: b534cced9ec6d182fa7fa01ce9b1aa306afa04ec, time: "10:56", instant: "2026-12-30T09:56:40.712Z" }
   - id: L60
     title: "Mise à jour mensuelle des technos et dépendances (D-1 du registre parent) : versions mineures et correctifs, majeures proposées à part ; noter chaque régression trouvée et sa correction"
     status: todo
@@ -672,3 +674,4 @@ acknowledged:
   - { sha: 47757a5762822523de5e297949d7e49190c048b4, subject: "config: la documentation suit le code (docs.sync) et l'étude de cas du projet est déclarée (docs.articles) — outillage cadence, lead 24-10", date: 2026-10-24, reason: "réglage d'outillage cadence (docs.sync, docs.articles), pas un lot du projet — lead 24-10" }
   - { sha: 79540b3235785a88c8b7f6a97c665c5c214d3142, subject: "plan: L35 migration du plan vers .cadence/raf.yaml (cadence L284)", date: 2026-10-24, reason: "plan seul : la migration du plan cite L284, un lot du dépôt cadence" }
   - { sha: 37798733344beb83751e128d6a5bed784a7e15a0, subject: "chore: skill de projet Apple Design (Emil Kowalski, MIT) — mouvement fluide et gestes pour le web", date: 2026-11-02, reason: "skill de projet tierce (Apple Design, MIT), hors plan" }
+  - { sha: 00011adb3cd1ef857fb2552c7864f8467522359b, subject: "chore(deps): domutils 4.1.2 imposé, ferme deux failles hautes (site construit identique avant et après)", date: 2026-12-31, reason: "travail de L59 (domutils imposé), relu avec a75c6e5 le 31-12" }
