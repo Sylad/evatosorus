@@ -61,7 +61,7 @@ Dépendances de production au sens de npm, mais **jamais chargées par notre bui
 - seul `astro/dist/assets/svg/svgo.js` importe svgo, à la demande, quand `experimental.svgOptimizer`
   est réglé ; `frontend/astro.config.mjs` ne le règle pas ;
 - vérifié : `astro build` passe avec `node_modules/svgo` retiré (1536 pages) ;
-- le site est statique : aucun de ces paquets n'est servi au visiteur, aucun ne lit une entrée extérieure. (état du 30 décembre)
+- le site est statique : aucun de ces paquets n'est servi au visiteur, aucun ne lit une entrée extérieure.
 
 `scripts/failles-npm.test.mjs` échoue si svgo est activé, ou si le lockfile redescend sous les versions corrigées.
 
@@ -69,6 +69,6 @@ Dépendances de production au sens de npm, mais **jamais chargées par notre bui
 
 - **domutils 3 → 4.1.x, css-what 7 → 8.1.x, css-select 6 → 7** : seules versions corrigées. svgo 4.1.0, la
   dernière publiée, demande `css-select ^6` et `css-what ^7` ; les forcer par `overrides` ferait tourner svgo
-  sur des majeures qu'il ne déclare pas. À reprendre quand svgo publiera une version qui les accepte.
+  sur des majeures qu'il ne déclare pas. Fait le 31 décembre pour domutils seul (voir en tête) ; css-what et css-select à reprendre quand svgo publiera une version qui les accepte.
 - `npm audit fix --force` propose **astro 5.15.9**, un retour de deux majeures en arrière : à ne pas lancer.
 - Astro 7.5.5 (mineure) garde `svgo ^4.1.0` et ne ferme donc aucun de ces avis : laissée au lot mensuel.
